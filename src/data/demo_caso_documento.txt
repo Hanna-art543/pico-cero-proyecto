@@ -1,0 +1,36 @@
+# Escenario de demostración: caso del documento «Funcionamiento del algoritmo de Dijkstra» (v2, 25/11/2026)
+# Grupo de IHC con 5 estudiantes, semana del 16 al 20/11/2026.
+# Resultado esperado: costos Lun 42 · Mar 41 · Mié 76 · Jue 45 · Vie 122 → recomienda el martes.
+SEMESTRE|CASO|Caso del documento|2026-08-24|2026-12-18
+DOCENTE|DC|Docente de IHC (caso)|1,2,3,4,5
+CURSO|IHC|IHC (caso del documento)|IHC|2502226|3|DC||0
+CURSO|ING|Inglés|Inglés|—|0|||1
+CURSO|BD|Base de Datos|Base de Datos|—|0|||1
+CURSO|EST|Estadística|Estadística|—|0|||1
+CURSO|RED|Redes|Redes|—|0|||1
+CURSO|IS|Ing. de Software|Ing. Software|—|0|||1
+ESTUDIANTE|E1|E1|IHC
+ESTUDIANTE|E2|E2|IHC
+ESTUDIANTE|E3|E3|IHC
+ESTUDIANTE|E4|E4|IHC
+ESTUDIANTE|E5|E5|IHC
+# Actividades ya registradas por otros docentes (alumnos de IHC que las tienen)
+ACTIVIDAD|ING|Control de lectura|tarea|2026-11-16|1|E1;E2;E3;E4;E5
+ACTIVIDAD|BD|Práctica de laboratorio|practica|2026-11-17|3|E1;E2;E3
+ACTIVIDAD|ING|Tarea|tarea|2026-11-17|1|E4
+ACTIVIDAD|EST|Examen parcial|examen|2026-11-18|5|E1;E2;E3;E4
+ACTIVIDAD|RED|Tarea|tarea|2026-11-18|2|E2;E5
+ACTIVIDAD|ING|Control|tarea|2026-11-18|1|E5
+ACTIVIDAD|IS|Informe|trabajo|2026-11-19|3|E1;E3;E5
+ACTIVIDAD|RED|Práctica|practica|2026-11-19|2|E2;E4;E5
+ACTIVIDAD|BD|Examen parcial|examen|2026-11-20|5|E1;E2;E3;E4;E5
+ACTIVIDAD|IS|Avance de proyecto|trabajo|2026-11-20|4|E1;E3
+ACTIVIDAD|ING|Tarea|tarea|2026-11-20|1|E2;E4
+# Solicitud del docente: PROGRAMAR|curso|nombre|tipo|peso|fecha tentativa
+PROGRAMAR|IHC|Práctica calificada 2|practica|4|2026-11-18
+PARAM|W|2
+PARAM|lambda|5
+PARAM|beta|1
+PARAM|mu|20
+PARAM|K|10
+PARAM|G|3

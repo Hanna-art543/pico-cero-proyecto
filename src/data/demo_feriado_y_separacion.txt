@@ -1,0 +1,23 @@
+# Escenario de demostración: fecha tentativa en feriado y separación mínima entre exámenes.
+# El docente de Redes quiere tomar el Examen 2 el jueves 08/10/2026, que es feriado (Combate de Angamos).
+# El Examen 1 fue el 16/09/2026; con G = 3 semanas, los días a menos de 21 días de esa fecha se descartan.
+SEMESTRE|DEMO2|Escenario feriado y separación|2026-08-24|2026-12-18
+DOCENTE|RN|Docente de Redes (demo)|1,2,3,4,5
+CURSO|RED|Redes de Computadoras|Redes|2502302|3|RN||0
+CURSO|BD|Base de Datos|Base de Datos|2502301|4||Otro docente|0
+CURSO|IS|Ingeniería de Software|Ing. Software|2502303|4||Otro docente|0
+ESTUDIANTE|R1|R1|RED;BD;IS
+ESTUDIANTE|R2|R2|RED;BD
+ESTUDIANTE|R3|R3|RED;IS
+ESTUDIANTE|R4|R4|RED;BD;IS
+ESTUDIANTE|R5|R5|RED
+ESTUDIANTE|R6|R6|RED;BD
+FERIADO|2026-10-08|Combate de Angamos|Nacional
+ACTIVIDAD|RED|Examen 1|examen|2026-09-16|5
+ACTIVIDAD|BD|Práctica calificada|practica|2026-10-07|4
+ACTIVIDAD|IS|Informe de requisitos|trabajo|2026-10-07|3
+ACTIVIDAD|BD|Examen parcial|examen|2026-10-09|5
+ACTIVIDAD|IS|Avance de proyecto|trabajo|2026-10-12|4
+PROGRAMAR|RED|Examen 2|examen|5|2026-10-08
+PARAM|W|2
+PARAM|G|3

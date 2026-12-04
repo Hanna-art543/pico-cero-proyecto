@@ -1,0 +1,22 @@
+# Semestre de prueba para demostrar la creación de un semestre por carga masiva.
+SEMESTRE|2027-A|Semestre 2027-A (prueba)|2027-03-29|2027-07-30
+DOCENTE|WB|William Milton Bornas Rios|1,2,3,4,5
+DOCENTE|DQ|Docente de Base de Datos (prueba)|1,2,3,4,5
+DOCENTE|RN|Docente de Redes (prueba)|2,3,4
+CURSO|BD|Base de Datos|Base de Datos|2502301|4|DQ|Lun y Mié 08:50–10:30|0
+CURSO|RED|Redes de Computadoras|Redes|2502302|3|RN|Mar y Jue 10:40–12:20|0
+CURSO|IS|Ingeniería de Software|Ing. Software|2502303|4|WB|Vie 07:00–10:30|0
+ESTUDIANTE|P01|Ana Torres|BD;RED;IS|IS
+ESTUDIANTE|P02|Bruno Ríos|BD;RED;IS
+ESTUDIANTE|P03|Carla Soto|BD;IS
+ESTUDIANTE|P04|Diego Luna|RED;IS
+ESTUDIANTE|P05|Eva Paz|BD;RED
+ESTUDIANTE|P06|Félix Vera|BD;RED;IS
+FERIADO|2027-04-01|Jueves Santo|Nacional
+FERIADO|2027-04-02|Viernes Santo|Nacional
+FERIADO|2027-05-01|Día del Trabajo|Nacional
+ACTIVIDAD|BD|Examen parcial 1|examen|2027-05-05|5
+ACTIVIDAD|RED|Examen parcial 1|examen|2027-05-06|5
+ACTIVIDAD|IS|Avance de proyecto 1|trabajo|2027-05-07|4
+ACTIVIDAD|BD|Práctica de SQL|practica|2027-04-21|3
+ACTIVIDAD|RED|Laboratorio de subredes|practica|2027-04-22|3

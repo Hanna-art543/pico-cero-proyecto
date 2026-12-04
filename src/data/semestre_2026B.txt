@@ -1,0 +1,84 @@
+# ============================================================
+# Sistema de Coordinación y Carga Académica · EPIS UNSA
+# Archivo de semestre (texto plano). Formato: TIPO|campo|campo|...
+# Las líneas que empiezan con # son comentarios.
+#
+# SEMESTRE|id|nombre|inicio(AAAA-MM-DD, lunes)|fin
+# DOCENTE|id|nombre completo|días disponibles (1=lun ... 5=vie, separados por coma)
+# CURSO|id|nombre|nombre corto|código|créditos|docentes (id;id)|horario|externo (0/1)
+# ESTUDIANTE|id|nombre|cursos (id;id)|delegado de (id;id, opcional)
+# FERIADO|fecha|nombre|Nacional/Institucional
+# ACTIVIDAD|curso|nombre|tipo|fecha|peso 1-5|alumnos (opcional)|origen (opcional)
+#   tipos: examen, evaluacion, trabajo, tarea, practica, proyecto, otra
+# ============================================================
+SEMESTRE|2026-B|Semestre 2026-B (IV semestre)|2026-08-24|2026-12-18
+DOCENTE|WB|William Milton Bornas Rios|1,2,3,4,5
+DOCENTE|PR|Pedro Alex Rodríguez González|1,2,3,4
+DOCENTE|OR|Oscar Alberto Ramírez Valdez|1,2,3,4,5
+DOCENTE|AQ|Antonia Quispe Mamani|1,2,3,4,5
+CURSO|AC|Arquitectura de Computadoras|Arquitectura|1702227|3|PR|Teoría lun 10:40–13:10; laboratorio 2 h|0
+CURSO|IHC|Interacción Humano Computador|IHC|2502226|3|WB|Mié 07:00–09:40; Mar 15:50–18:30; Mié 16:40–19:20|0
+CURSO|OYM|Organización y Métodos|OyM|2502227|3|WB;OR|Mié 09:40–11:30 y Vie 10:40–12:20; Lun y Vie 17:40–19:20; Mar y Jue 18:30–20:10|0
+CURSO|EST|Estadística Matemática|Estadística|2502223|4|AQ|Lun y Jue 08:50–10:30; Lun y Vie 15:50–17:30|0
+CURSO|ING|Inglés (otra escuela)|Inglés|—|0||Curso de servicio de otra escuela|1
+# Estudiantes (nombres ficticios)
+ESTUDIANTE|E01|Andrea Mamani|AC;IHC;OYM;EST|IHC;OYM
+ESTUDIANTE|E02|Bruno Huamán|AC;IHC;OYM;EST
+ESTUDIANTE|E03|Camila Ccori|AC;IHC;OYM;EST
+ESTUDIANTE|E04|Daniel Apaza|IHC;OYM;EST
+ESTUDIANTE|E05|Elena Choque|AC;IHC;OYM
+ESTUDIANTE|E06|Fabián Condori|IHC;OYM;EST
+ESTUDIANTE|E07|Gabriela Torres|AC;IHC;EST
+ESTUDIANTE|E08|Hugo Ramos|IHC;OYM;ING
+ESTUDIANTE|E09|Inés Vilca|AC;OYM;EST|AC
+ESTUDIANTE|E10|Jorge Salas|AC;EST
+ESTUDIANTE|E11|Karen Pinto|AC;OYM;EST
+ESTUDIANTE|E12|Luis Chávez|OYM;EST;ING|EST
+FERIADO|2026-10-08|Combate de Angamos|Nacional
+FERIADO|2026-11-01|Día de Todos los Santos|Nacional
+FERIADO|2026-12-08|Inmaculada Concepción|Nacional
+FERIADO|2026-12-09|Batalla de Ayacucho (confirmar con calendario oficial UNSA)|Institucional
+# Evaluaciones oficiales de los sílabos (las evaluaciones continuas de corte caen el día del examen)
+ACTIVIDAD|AC|Examen 1|examen|2026-09-29|5
+ACTIVIDAD|AC|Evaluación continua 1|evaluacion|2026-09-29|3
+ACTIVIDAD|AC|Examen 2|examen|2026-11-03|5
+ACTIVIDAD|AC|Evaluación continua 2|evaluacion|2026-11-03|3
+ACTIVIDAD|AC|Examen 3|examen|2026-12-15|4
+ACTIVIDAD|AC|Proyecto de Arquitectura|proyecto|2026-12-15|5
+ACTIVIDAD|IHC|Examen parcial 1|examen|2026-09-30|5
+ACTIVIDAD|IHC|Evaluación continua 1|evaluacion|2026-09-30|3
+ACTIVIDAD|IHC|Examen parcial 2|examen|2026-11-11|5
+ACTIVIDAD|IHC|Evaluación continua 2|evaluacion|2026-11-11|3
+ACTIVIDAD|IHC|Examen final|examen|2026-12-16|5
+ACTIVIDAD|IHC|Ev. continua 3 – avance/entrega de proyecto|evaluacion|2026-12-16|4
+ACTIVIDAD|OYM|Examen 1|examen|2026-09-30|5
+ACTIVIDAD|OYM|Evaluación continua 1|evaluacion|2026-09-30|3
+ACTIVIDAD|OYM|Examen 2|examen|2026-11-11|5
+ACTIVIDAD|OYM|Evaluación continua 2|evaluacion|2026-11-11|3
+ACTIVIDAD|OYM|Examen 3|examen|2026-12-16|5
+ACTIVIDAD|OYM|Evaluación continua 3|evaluacion|2026-12-16|4
+ACTIVIDAD|OYM|Examen sustitutorio|examen|2026-12-07|5
+ACTIVIDAD|EST|Práctica 1|practica|2026-09-14|2||simulada
+ACTIVIDAD|EST|Examen 1|examen|2026-09-21|5
+ACTIVIDAD|EST|Evaluación continua 1|evaluacion|2026-09-21|3
+ACTIVIDAD|EST|Examen 2|examen|2026-10-22|5
+ACTIVIDAD|EST|Evaluación continua 2|evaluacion|2026-10-22|3
+ACTIVIDAD|EST|Práctica 3|practica|2026-11-16|2||simulada
+ACTIVIDAD|EST|Examen 3|examen|2026-11-26|5
+ACTIVIDAD|EST|Evaluación continua 3|evaluacion|2026-11-26|3
+# Tareas y prácticas simuladas
+ACTIVIDAD|AC|Informe de laboratorio 1|practica|2026-09-10|2||simulada
+ACTIVIDAD|AC|Laboratorio 3: ALU|practica|2026-10-15|2||simulada
+ACTIVIDAD|AC|Informe de laboratorio 5|trabajo|2026-11-19|3||simulada
+ACTIVIDAD|IHC|Tarea: personas y escenarios|tarea|2026-09-16|2||simulada
+ACTIVIDAD|IHC|Prototipo de baja fidelidad|trabajo|2026-10-21|3||simulada
+ACTIVIDAD|IHC|Evaluación heurística|trabajo|2026-11-25|3||simulada
+ACTIVIDAD|OYM|Control de lectura: Mintzberg|tarea|2026-09-09|1||simulada
+ACTIVIDAD|OYM|Mapa de procesos|trabajo|2026-10-07|2||simulada
+ACTIVIDAD|OYM|Taller BPMN|practica|2026-10-28|3||simulada
+ACTIVIDAD|OYM|Caso BPM: modelado AS-IS|trabajo|2026-11-18|3||simulada
+ACTIVIDAD|OYM|Avance de propuesta final|trabajo|2026-12-02|3||simulada
+ACTIVIDAD|EST|Laboratorio de Octave|practica|2026-10-05|2||simulada
+ACTIVIDAD|EST|Taller de investigación formativa|trabajo|2026-12-03|3||simulada
+ACTIVIDAD|ING|Speaking test|examen|2026-10-26|3||simulada
+ACTIVIDAD|ING|Quiz de vocabulario|tarea|2026-11-17|2||simulada

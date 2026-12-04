@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseTxt, construirDB, recomendar, PRM_DEF, dijkstra } from '../index.js';
+
+const txt = readFileSync(new URL('./fixtures/caso.txt', import.meta.url), 'utf8');
+const r = parseTxt(txt);
+const db = construirDB(r.datos);
+const q = { ...r.datos.programar, docente: 'DC' };
+const R = recomendar(db, q, { ...PRM_DEF, ...r.datos.params });
+
+test('el archivo del caso se lee sin errores', () => assert.equal(r.ok, true, JSON.stringify(r.errores)));
+
+test('PDF2 §5.6: costos por día (42, 41, 76, 45, 122)', () => {
+  const esperado = { '2026-11-16': 42, '2026-11-17': 41, '2026-11-18': 76, '2026-11-19': 45, '2026-11-20': 122 };
+  for (const [d, c] of Object.entries(esperado)) assert.ok(Math.abs(R.por[d].costo - c) < 1e-9, `${d}: ${R.por[d]?.costo}`);
+});
+test('PDF2 §5.6: recomienda el martes con costo 41', () => {
+  assert.equal(R.mejor, '2026-11-17'); assert.equal(R.dj.dist.F, 41);
+});
+test('PDF2 §4: carga del grupo por día (10, 20, 50, 30, 70 %)', () => {
+  const antes = Object.fromEntries(R.cand.map((c) => [c.d, Math.round(c.antes)]));
+  assert.deepEqual(antes, { '2026-11-16': 10, '2026-11-17': 20, '2026-11-18': 50, '2026-11-19': 30, '2026-11-20': 70 });
+});
+test('PDF2 §5.6: el miércoles deja 1 sobrecargado y el viernes 2', () => {
+  assert.equal(R.por['2026-11-18'].nsob, 1); assert.equal(R.por['2026-11-20'].nsob, 2);
+});
+test('sin fecha válida: no inventa una propuesta (PDF1 §9)', () => {
+  const R2 = recomendar(db, { ...q, docente: 'DC' }, { ...PRM_DEF, W: 0 }, '2026-12-01');
+  assert.equal(R2.sinFechaValida, true); assert.equal(R2.mejor, null);
+});
+test('Dijkstra genérico: camino más corto en un grafo pequeño', () => {
+  const g = { nodes: ['A', 'B', 'C'], adj: { A: [['B', 5], ['C', 1]], C: [['B', 1]], B: [] } };
+  assert.equal(dijkstra(g, 'A').dist.B, 2);
+});
