@@ -15,9 +15,10 @@ import Ciclo from './features/Ciclo.jsx';
 import Semestres from './features/Semestres.jsx';
 import Mecanismos from './features/Mecanismos.jsx';
 import Actividad from './features/Actividad.jsx';
+import Simulacion from './features/Simulacion.jsx';
 
 const VISTAS = { resumen: Resumen, miscursos: MisCursos, registrar: Registrar, encuestas: Encuestas, cronograma: Cronograma, mio: MiCronograma,
-  carga: Carga, seguimiento: Seguimiento, ciclo: Ciclo, semestres: Semestres, mecanismos: Mecanismos, actividad: Actividad };
+  carga: Carga, seguimiento: Seguimiento, ciclo: Ciclo, semestres: Semestres, mecanismos: Mecanismos, actividad: Actividad, simulacion: Simulacion };
 
 function Shell() {
   const { state, rol } = useApp();

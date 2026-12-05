@@ -11,7 +11,7 @@ export const ROLES = { coord: 'Coordinación', docente: 'Docente', estudiante: '
 
 export const MENU = {
   coord: ['ciclo', 'semestres', 'cronograma', 'carga', 'encuestas', 'mecanismos', 'actividad'],
-  docente: ['resumen', 'miscursos', 'registrar', 'encuestas', 'cronograma', 'carga', 'mecanismos', 'actividad'],
+  docente: ['resumen', 'miscursos', 'registrar', 'encuestas', 'simulacion', 'cronograma', 'carga', 'mecanismos', 'actividad'],
   estudiante: ['resumen', 'miscursos', 'mio', 'encuestas', 'mecanismos'],
   delegado: ['resumen', 'miscursos', 'mio', 'encuestas', 'seguimiento', 'mecanismos'],
 };
@@ -19,5 +19,5 @@ export const MENU = {
 export const NOMBRES = {
   resumen: 'Resumen', ciclo: 'Estado del ciclo', semestres: 'Semestres y cursos', miscursos: 'Mis cursos', registrar: 'Registrar actividad',
   cronograma: 'Cronograma general', mio: 'Mi cronograma', carga: 'Carga académica', encuestas: 'Encuestas', seguimiento: 'Seguimiento del curso',
-  mecanismos: 'Mecanismos y reglas', actividad: 'Actividad reciente',
+  mecanismos: 'Mecanismos y reglas', simulacion: 'Simulación del flujo', actividad: 'Actividad reciente',
 };

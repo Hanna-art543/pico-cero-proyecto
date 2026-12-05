@@ -26,7 +26,7 @@ function DistBarras({ dist }) {
 }
 
 /** Resultados: promedio Vm, distribución, lectura de referencia y contraste con el cronograma. No ejecuta Dijkstra ni cambia fechas. */
-function Resultados({ e, contraste, onCoordinar, min }) {
+export function Resultados({ e, contraste, onCoordinar, min }) {
   const { state, db } = useApp();
   const s = statsEnc(db, e), lec = lecturaVm(s.vm), hoy = state.hoy;
   if (min && s.n < min) return <p className="text-xs text-stone-500">Por privacidad, los resultados agregados se muestran desde {min} respuestas (hay {s.n}).</p>;
@@ -173,8 +173,9 @@ function EncCoord() {
 /* ---------- Estudiante / delegado ---------- */
 function EncEstudiante() {
   const { state, dispatch, db, user, toast } = useApp();
-  const mc = misCursos(state), hoy = state.hoy, [fl, setFl] = useState('todas'), [voto, setVoto] = useState({});
-  const es = db.encuestas.filter((e) => e.estado !== 'borrador' && mc.includes(e.curso)).sort((a, b) => a.cierre.localeCompare(b.cierre));
+  const mc = misCursos(state), hoy = state.hoy, [fl, setFl] = useState('todas'), [voto, setVoto] = useState({}), [fc, setFc] = useState('TODOS');
+  const yoEst = db.estudiantes.find((x) => x.id === user), delDe = (yoEst && yoEst.delegadoDe) || [];
+  const es = db.encuestas.filter((e) => e.estado !== 'borrador' && mc.includes(e.curso) && (fc === 'TODOS' || e.curso === fc)).sort((a, b) => a.cierre.localeCompare(b.cierre));
   const ver = es.filter((e) => fl === 'todas' || estadoEnc(e, hoy) === fl);
   const responder = (e) => {
     const r = voto[e.id] || {};
@@ -191,6 +192,8 @@ function EncEstudiante() {
   return (
     <>
       <Titulo sub="Responde considerando tus pendientes en todos tus cursos. Tus respuestas son anónimas; el sistema solo registra que participaste.">Encuestas de carga</Titulo>
+      {delDe.length > 0 && <div className="mb-3"><div className="text-xs text-stone-500 mb-1.5">Filtrar por curso (eres delegado/a de {delDe.length}) · los delegados responden como cualquier estudiante, no crean encuestas</div>
+        <Chips valor={fc} onChange={setFc} opciones={[{ v: 'TODOS', label: 'Todos mis cursos' }, ...delDe.map((c) => ({ v: c, label: cursoDe(db, c).corto }))]} /></div>}
       <div className="flex flex-wrap gap-2 mb-3">{[['todas', 'Todas'], ['abierta', 'Abiertas'], ['programada', 'Próximas'], ['cerrada', 'Cerradas']].map(([k, t]) => (
         <Btn key={k} sm variant={fl === k ? 'vt' : 'def'} onClick={() => setFl(k)}>{t} ({k === 'todas' ? es.length : es.filter((e) => estadoEnc(e, hoy) === k).length})</Btn>))}</div>
       {ver.map((e) => {

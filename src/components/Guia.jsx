@@ -26,12 +26,13 @@ const PASOS = {
     { vista: 'registrar', target: 'reg-calcular', titulo: 'Calcular y confirmar', txt: 'Al calcular verás las alternativas ordenadas. Elige una y pulsa «Confirmar fecha»: una ventana te confirmará que los cronogramas se actualizaron.' },
     { vista: 'miscursos', target: 'pagina', titulo: 'Mis cursos', txt: 'Edita, elimina o cambia la fecha de tus actividades. Si un curso ya tiene 3 exámenes y su sustitutorio, solo podrás cambiar sus fechas.' },
     { vista: 'encuestas', target: 'pagina', titulo: 'Encuestas', txt: 'Crea y publica encuestas de percepción de carga. Los resultados son anónimos y te ayudan a decidir si conviene mover una fecha.' },
+    { vista: 'simulacion', target: 'pagina', titulo: 'Simulación del flujo', txt: 'Ensayo guiado y aislado: publica un trabajo, adelanta los días, mira los votos, acepta o rechaza el cambio y revisa cómo queda en los horarios. No toca los datos reales.' },
     RAIL, FIN,
   ],
   estudiante: EST,
   delegado: [
     ...EST.slice(0, 5),
-    { vista: 'seguimiento', target: 'pagina', titulo: 'Seguimiento del curso', txt: 'Como delegado/a ves quién participó (no qué respondió), recuerdas a tus compañeros responder y los avisas cuando el docente cambia una fecha.' },
+    { vista: 'seguimiento', target: 'pagina', titulo: 'Seguimiento del curso', txt: 'Como delegado/a no creas encuestas: eliges uno de tus cursos con el filtro, ves quién participó (no qué respondió), recuerdas a tus compañeros responder y los avisas cuando el docente cambia una fecha.' },
     RAIL, FIN,
   ],
   coord: [

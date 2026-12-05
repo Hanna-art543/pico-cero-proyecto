@@ -81,6 +81,12 @@ export function reducer(state, a) {
       e.respuestas.push(a.resp); e.respuestas.sort(() => Math.random() - 0.5);
       addLog(s, `Se registró una respuesta anónima en «${e.titulo}» (${nomCurso(db, e.curso)}).`); break;
     }
+    case 'ENC_SIMULAR': { // solo lo usa la pantalla de simulación (copia aislada del estado); no figura en la interfaz real
+      const e = db.encuestas.find((x) => x.id === a.id); if (!e) break;
+      a.votos.forEach(({ sid, resp }) => { if (!e.participantes.some((p) => p.sid === sid)) { e.participantes.push({ sid, fecha: s.hoy }); e.respuestas.push(resp); } });
+      e.respuestas.sort(() => Math.random() - 0.5);
+      addLog(s, `[Simulación] ${a.votos.length} estudiantes respondieron «${e.titulo}».`); break;
+    }
     case 'EJEC_ADD': s.ejec.unshift({ id: uid('X'), semestre: s.activo, docente: s.sesion.user, fecha: s.hoy, hora: ahora(), ...a.ejec }); if (s.ejec.length > 200) s.ejec.length = 200; break;
     case 'NOTIF_READ': s.notifs.forEach((n) => { if (n.para === s.sesion.user) n.leida = true; }); break;
     case 'RECORDAR': {
