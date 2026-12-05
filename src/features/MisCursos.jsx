@@ -3,11 +3,12 @@ import { useApp } from '../state/AppContext.jsx';
 import { misCursos, cursoDe } from '../state/selectors.js';
 import { matriculados, afecta, fmt, TIPOS, PESOS, validarLimite, mensajeLimite, claseExamen, LIMITES } from '../core/index.js';
 import { Titulo, Card, Btn, Peso, Tabla, Msg, Badge, Vacio, inputCls } from '../components/ui.jsx';
+import PanelSilabo, { SilaboLink } from '../components/Silabo.jsx';
 import { EstadoAct } from './MiCronograma.jsx';
 
 export default function MisCursos({ irA }) {
   const { state, dispatch, db, rol, toast, modal, confirmar } = useApp();
-  const [edit, setEdit] = useState(null);
+  const [edit, setEdit] = useState(null), [silabo, setSilabo] = useState(null);
   const ids = misCursos(state), doc = rol === 'docente', hoy = state.hoy;
 
   const guardar = () => {
@@ -34,9 +35,10 @@ export default function MisCursos({ irA }) {
         const lleno = nEx >= LIMITES.examen && nSu >= LIMITES.sustitutorio;
         return (
           <Card key={id} title={<span className="flex items-center gap-2"><span className="w-1 h-5 rounded-full" style={{ background: c.color }} />{c.nombre}</span>}
-            right={doc && <Btn sm variant="pri" onClick={() => irA('registrar')}>Nueva actividad</Btn>}>
+            right={doc ? <span className="flex gap-1.5"><Btn sm onClick={() => setSilabo(silabo === id ? null : id)}>Sílabo</Btn><Btn sm variant="pri" onClick={() => irA('registrar')}>Nueva actividad</Btn></span> : <SilaboLink curso={c} />}>
             <p className="text-xs text-stone-400 mb-3">{c.codigo} · {c.cr} créditos · {N} matriculados{c.horario ? ` · ${c.horario}` : ''}
               {doc && <> · Exámenes {nEx}/{LIMITES.examen} · Sustitutorio {nSu}/{LIMITES.sustitutorio}{lleno && <> <Badge kind="tent">Completo: solo cambiar fechas</Badge></>}</>}</p>
+            {doc && silabo === id && <div className="mb-3"><PanelSilabo curso={c} onClose={() => setSilabo(null)} /></div>}
             <Tabla><thead><tr><th>Fecha</th><th>Actividad</th><th>Tipo</th><th>Peso</th><th>Estado</th>{doc && <th></th>}</tr></thead>
               <tbody>{as.map((a) => edit?.id === a.id ? (
                 <tr key={a.id}><td>{fmt(a.fecha)}</td>

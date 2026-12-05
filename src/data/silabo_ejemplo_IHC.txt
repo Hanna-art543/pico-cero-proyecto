@@ -1,0 +1,6 @@
+# Sílabo de ejemplo: 2 evaluaciones válidas y 2 con error (para probar la validación)
+SILABO|IHC|Sílabo IHC 2026-B
+EVALUACION|Práctica calificada 3|practica|2026-12-02|4
+EVALUACION|Informe final|trabajo|2026-12-10|3
+EVALUACION|Examen extra|examen|2026-12-14|5
+EVALUACION|Trabajo tardío|trabajo|2027-01-10|2

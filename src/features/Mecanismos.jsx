@@ -1,4 +1,4 @@
-import { autotest } from '../core/index.js';
+import { autotest, SILABO_FORMATO } from '../core/index.js';
 import casoTxt from '../data/demo_caso_documento.txt?raw';
 import { Titulo, Card, Badge, Formula, Tabla } from '../components/ui.jsx';
 
@@ -9,12 +9,12 @@ const FUNCIONES = [
   ['Cronograma general, feriados y carga CSV/JSON con la fila que falla', 'i'], ['Plantilla CSV descargable', 'i'], ['Cronogramas individuales y actualización automática', 'i'],
   ['Registro y edición de actividades con peso 1–5', 'i'], ['Grafo en capas y Dijkstra con recomendación en tiempo real (núcleo puro y probado)', 'i'], ['Escenario del caso del documento con autotest', 'i'],
   ['Historial de ejecuciones del algoritmo', 'i'], ['Encuestas: crear, configurar preguntas, publicar, responder, procesar y reportar', 'i'], ['Seguimiento del delegado: participación, recordatorios y avisos', 'i'],
-  ['Inicio de sesión por rol, permisos centralizados y persistencia en el navegador', 'i'], ['Reporte del ciclo (.txt)', 'i'], ['Valores de K, λ, β, μ y umbrales del semáforo (falta calibrar con el grupo)', 'p'],
+  ['Inicio de sesión por rol, permisos centralizados y persistencia en el navegador', 'i'], ['Reporte del ciclo (.txt)', 'i'], ['Sílabo por curso: documento adjunto (PDF/DOCX, en el navegador) y evaluaciones desde .txt con validación', 'i'], ['Valores de K, λ, β, μ y umbrales del semáforo (falta calibrar con el grupo)', 'p'],
   ['Reasignación por lotes de todo el ciclo', 'r'], ['Vista Actual/Propuesto y estados aceptado/rechazado', 'r'],
 ];
 const PEND = ['Columna «sección» (varios grupos del mismo curso)', 'Fijar curso o evaluación con candado', 'Simular antes de fijar', 'Pico inevitable', 'Cursos ancla', 'Días de clase según horario',
   'Bitácora de cambios por actividad (quién cambió qué fecha y cuándo)', 'Exportar cronograma a CSV / PDF / .ics', 'Histórico de carga planificada vs. real', 'Perfiles guardados de parámetros', 'Carga efectiva por feriados', 'Vacaciones y fecha límite de notas',
-  'Carga de sílabos (PDF/DOCX) — no portada del prototipo HTML', 'Demostración guiada paso a paso — se mantiene el recorrido de Dijkstra en «Registrar actividad»'];
+  'Demostración guiada paso a paso — se mantiene el recorrido de Dijkstra en «Registrar actividad»'];
 
 export default function Mecanismos() {
   const ok = autotest(casoTxt);
@@ -52,7 +52,9 @@ ESTUDIANTE|id|nombre|cursos (id;id)|delegado de (id;id)
 FERIADO|fecha|nombre|tipo
 ACTIVIDAD|curso|nombre|tipo|fecha|peso|alumnos (opcional)|origen (opcional)
 PROGRAMAR|curso|nombre|tipo|peso|fecha tentativa        (solo en escenarios de demostración)
-PARAM|W, lambda, beta, mu, K o G|valor                  (opcional)`}</Formula></Card>
+PARAM|W, lambda, beta, mu, K o G|valor                  (opcional)`}</Formula>
+        <p className="text-xs text-stone-500 mt-3 mb-1">Sílabo de un curso (se carga desde «Sílabo» en el curso):</p>
+        <Formula>{SILABO_FORMATO}</Formula></Card>
       <Card title="Estado de las funciones" right={<span className="text-xs">Autotest del caso del documento: {ok ? <b className="text-emerald-700">✔ coincide (42/41/76/45/122, recomienda el martes)</b> : <b className="text-red-700">✖ no coincide</b>}</span>}>
         <Tabla><tbody>{FUNCIONES.map(([n, s]) => <tr key={n}><td>{n}</td><td>{B[s]}</td></tr>)}{PEND.map((n) => <tr key={n}><td>{n}</td><td>{B.n}</td></tr>)}</tbody></Tabla>
       </Card>

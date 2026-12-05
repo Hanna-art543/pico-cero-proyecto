@@ -69,3 +69,16 @@ test('el curso del periodo se enlaza con el plan por código', () => {
   assert.equal(ofertaDe({ cursos: [c] }, pc).id, '2504252');
   assert.equal(ofertaDe({ cursos: [] }, pc), null);
 });
+
+import { parseSilabo, validarSilabo } from '../index.js';
+test('sílabo .txt: válidas, límite de exámenes y fuera de semestre', () => {
+  const db = construirDB(parseTxt(readFileSync(new URL('../../data/semestre_2026B.txt', import.meta.url), 'utf8')).datos);
+  const sil = readFileSync(new URL('../../data/silabo_ejemplo_IHC.txt', import.meta.url), 'utf8');
+  const p = parseSilabo(sil); assert.ok(p.ok);
+  const r = validarSilabo(db, p);
+  assert.equal(r.curso.corto.length > 0, true);
+  assert.deepEqual(r.filas.map((f) => !!f.act), [true, true, false, false]);
+  assert.ok(r.validas.every((a) => a.origen === 'silabo'));
+  assert.ok(validarSilabo(db, p, 'otro').errores.length);
+  assert.equal(parseSilabo('EVALUACION|a|examen|2026-12-01').ok, false);
+});

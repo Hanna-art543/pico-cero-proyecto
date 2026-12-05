@@ -4,7 +4,7 @@ export const PERMISOS = {
   ENC_SAVE: ['docente'], ENC_PUBLISH: ['docente'], ENC_CLOSE: ['docente'], ENC_DELETE: ['docente'],
   ENC_RESPOND: ['estudiante', 'delegado'], RECORDAR: ['delegado'], AVISAR: ['delegado'], NOTIF_READ: ['estudiante', 'delegado'],
   ACTS_IMPORT: ['coord'], FERIADO_ADD: ['coord'], FERIADO_DEL: ['coord'],
-  SEM_NEW: ['coord'], SEM_IMPORT: ['coord'], SEM_DELETE: ['coord'], SEM_ACTIVATE: ['coord'], CURSO_ADD: ['coord'], CURSO_DELETE: ['coord'], PLAN_SET: ['coord'], CURSO_DOCENTES: ['coord'], DOCENTE_ADD: ['coord'], ESTUDIANTES_ADD: ['coord'], MATRICULA_SET: ['coord'], RESET_ALL: ['coord'],
+  SEM_NEW: ['coord'], SEM_IMPORT: ['coord'], SEM_DELETE: ['coord'], SEM_ACTIVATE: ['coord'], CURSO_ADD: ['coord'], CURSO_DELETE: ['coord'], PLAN_SET: ['coord'], SILABO_META: ['coord', 'docente'], SILABO_ACTS: ['coord', 'docente'], CURSO_DOCENTES: ['coord'], DOCENTE_ADD: ['coord'], ESTUDIANTES_ADD: ['coord'], MATRICULA_SET: ['coord'], RESET_ALL: ['coord'],
 };
 
 export const ROLES = { coord: 'Coordinación', docente: 'Docente', estudiante: 'Estudiante', delegado: 'Delegado' };

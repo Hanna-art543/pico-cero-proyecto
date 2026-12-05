@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import PanelSilabo from '../components/Silabo.jsx';
+import { claveArchivo, borrarArchivo } from '../state/archivos.js';
 import { useApp } from '../state/AppContext.jsx';
 import { parseTxt, parsePlan, validISO, fmtF, diff, infoPeriodo, nombrePeriodo, etiquetaCiclo, ROMANOS, ofertaDe, cursoDesdePlan } from '../core/index.js';
 import sem2026B from '../data/semestre_2026B.txt?raw';
@@ -137,13 +139,14 @@ function EstructuraCard() {
 }
 
 function FilaCurso({ pc, panel, setPanel }) {
-  const { db, dispatch, toast, confirmar } = useApp();
+  const { state, db, dispatch, toast, confirmar } = useApp();
   const of = ofertaDe(db, pc), matr = of ? db.estudiantes.filter((s) => s.cursos.includes(of.id)).length : 0;
   const acts = of ? db.acts.filter((a) => a.curso === of.id).length : 0;
   const abierto = panel && panel.codigo === pc.codigo;
   const nombresDoc = of ? of.docentes.map((d) => (db.docentes[d] || { nombre: d }).nombre).join(', ') : '';
   const quitar = async () => {
     if (!(await confirmar({ titulo: `¿Quitar ${of.corto} del periodo?`, txt: acts ? `Se eliminarán también sus ${acts} actividades y encuestas.` : 'El curso volverá a quedar pendiente.', okTxt: 'Quitar', danger: true }))) return;
+    borrarArchivo(claveArchivo(state.activo, of.id));
     if (dispatch({ type: 'CURSO_DELETE', id: of.id })) { setPanel(null); toast(`${of.corto} se quitó del periodo.`, 'o', 'Curso quitado'); }
   };
   return (
@@ -160,12 +163,13 @@ function FilaCurso({ pc, panel, setPanel }) {
             <>
               <Btn sm onClick={() => setPanel(abierto && panel.modo === 'docente' ? null : { codigo: pc.codigo, modo: 'docente' })}>Docente</Btn>
               <Btn sm onClick={() => setPanel(abierto && panel.modo === 'matricula' ? null : { codigo: pc.codigo, modo: 'matricula' })}>Matrícula</Btn>
+              <Btn sm onClick={() => setPanel(abierto && panel.modo === 'silabo' ? null : { codigo: pc.codigo, modo: 'silabo' })}>Sílabo</Btn>
               <Btn sm variant="danger" onClick={quitar}>Quitar</Btn>
             </>
           )}
         </div>
       </div>
-      {abierto && (panel.modo === 'docente' ? <PanelDocente pc={pc} of={of} onClose={() => setPanel(null)} /> : of && <PanelMatricula of={of} onClose={() => setPanel(null)} />)}
+      {abierto && (panel.modo === 'docente' ? <PanelDocente pc={pc} of={of} onClose={() => setPanel(null)} /> : panel.modo === 'silabo' ? of && <PanelSilabo curso={of} onClose={() => setPanel(null)} /> : of && <PanelMatricula of={of} onClose={() => setPanel(null)} />)}
     </div>
   );
 }

@@ -129,6 +129,25 @@ export function reducer(state, a) {
       db.estudiantes.forEach((e) => { e.cursos = e.cursos.filter((x) => x !== a.id); e.delegadoDe = (e.delegadoDe || []).filter((x) => x !== a.id); });
       addLog(s, `Coordinación eliminó el curso ${c.corto} con sus actividades y encuestas.`); break;
     }
+    case 'SILABO_META': {
+      const c = db.cursos.find((x) => x.id === a.curso); if (!c) break;
+      if (s.sesion.rol === 'docente' && !c.docentes.includes(s.sesion.user)) break;
+      c.silabo = a.meta ? { ...(c.silabo || {}), ...a.meta } : null;
+      addLog(s, `${a.quien || 'Se'} ${a.meta ? 'adjuntó' : 'quitó'} el sílabo de ${c.corto}${a.meta ? ` (${a.meta.nombre})` : ''}.`); break;
+    }
+    case 'SILABO_ACTS': {
+      const c = db.cursos.find((x) => x.id === a.curso); if (!c) break;
+      if (s.sesion.rol === 'docente' && !c.docentes.includes(s.sesion.user)) break;
+      let n = 0;
+      a.acts.forEach((x) => {
+        if (x.curso !== c.id) return;
+        const L = validarLimite(db, { curso: c.id, tipo: x.tipo, nombre: x.nombre });
+        if (!L.ok) return;
+        db.acts.push({ id: 'A' + (++db.seq), ...x, origen: 'silabo' }); n++;
+      });
+      c.silabo = { ...(c.silabo || {}), evaluaciones: (c.silabo?.evaluaciones || 0) + n, fuente: a.fuente };
+      addLog(s, `Se importaron ${n} evaluaciones del sílabo de ${c.corto} (${a.fuente || 'archivo .txt'}).`); break;
+    }
     case 'PLAN_SET': {
       s.plan = { ...a.plan, fuente: a.nombre || 'archivo .txt' };
       addLog(s, `Coordinación cargó el plan de estudios desde ${s.plan.fuente} (${a.plan.ciclos.length} ciclos, ${a.plan.cursos.length} cursos).`); break;
