@@ -7,6 +7,7 @@ import Resumen from './features/Resumen.jsx';
 import MisCursos from './features/MisCursos.jsx';
 import Registrar from './features/Registrar.jsx';
 import Encuestas from './features/Encuestas.jsx';
+import Feriados from './features/Feriados.jsx';
 import Cronograma from './features/Cronograma.jsx';
 import MiCronograma from './features/MiCronograma.jsx';
 import Carga from './features/Carga.jsx';
@@ -17,7 +18,7 @@ import Mecanismos from './features/Mecanismos.jsx';
 import Actividad from './features/Actividad.jsx';
 import Simulacion from './features/Simulacion.jsx';
 
-const VISTAS = { resumen: Resumen, miscursos: MisCursos, registrar: Registrar, encuestas: Encuestas, cronograma: Cronograma, mio: MiCronograma,
+const VISTAS = { resumen: Resumen, miscursos: MisCursos, registrar: Registrar, encuestas: Encuestas, cronograma: Cronograma, feriados: Feriados, mio: MiCronograma,
   carga: Carga, seguimiento: Seguimiento, ciclo: Ciclo, semestres: Semestres, mecanismos: Mecanismos, actividad: Actividad, simulacion: Simulacion };
 
 function Shell() {

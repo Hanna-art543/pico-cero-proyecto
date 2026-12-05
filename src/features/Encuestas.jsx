@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useApp } from '../state/AppContext.jsx';
 import { misCursos, cursoDe, nombreUsuario } from '../state/selectors.js';
 import { estadoEnc, statsEnc, lecturaVm, fechasEncuesta, matriculados, mapaPuntos, cargaGrupo, afecta, validISO, addDays, fmt, fmtL, fmtF, TIPOS, tono } from '../core/index.js';
+import { CardSemanalEstudiante, EncCoordSemanal } from './EncSemanal.jsx';
 import { PREG_BASE } from '../state/seed.js';
 import { Titulo, Card, Btn, Msg, Badge, Tabla, Field, Chips, inputCls, Kpi, Kpis, Peso, Dot, Semaforo, Vacio, descargarTexto, pc, r2 } from '../components/ui.jsx';
 
@@ -13,7 +14,7 @@ export function BadgeEnc({ e, hoy }) {
 
 export default function Encuestas({ irA }) {
   const { rol } = useApp();
-  return rol === 'docente' ? <EncDocente irA={irA} /> : rol === 'coord' ? <EncCoord /> : <EncEstudiante />;
+  return rol === 'docente' ? <EncDocente irA={irA} /> : rol === 'coord' ? <EncCoordSemanal /> : <EncEstudiante />;
 }
 
 function DistBarras({ dist }) {
@@ -155,21 +156,6 @@ function EncDocente({ irA }) {
   );
 }
 
-/* ---------- Coordinación (solo lectura) ---------- */
-function EncCoord() {
-  const { state, db } = useApp();
-  const [ver, setVer] = useState(null), hoy = state.hoy, es = db.encuestas.filter((e) => e.estado !== 'borrador'), v = es.find((e) => e.id === ver);
-  return (
-    <>
-      <Titulo sub="Vista de supervisión (solo lectura). Resultados agregados y anónimos.">Encuestas del semestre</Titulo>
-      <Card><Tabla><thead><tr><th>Curso</th><th>Encuesta</th><th>Creada por</th><th>Periodo</th><th>Estado</th><th>Participación</th><th>Vm</th><th></th></tr></thead>
-        <tbody>{es.map((e) => { const s = statsEnc(db, e); return <tr key={e.id}><td>{cursoDe(db, e.curso).corto}</td><td className="text-xs">{e.titulo}</td><td>{(db.docentes[e.creador] || { nombre: e.creador }).nombre}</td><td className="text-xs">{fmt(e.apertura)} – {fmt(e.cierre)}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{s.n}/{s.N}</td><td>{s.n ? r2(s.vm) : '—'}</td><td><Btn sm onClick={() => setVer(e.id)}>Ver</Btn></td></tr>; })}
-          {!es.length && <tr><td colSpan="8" className="text-stone-500">Aún no hay encuestas publicadas.</td></tr>}</tbody></Tabla></Card>
-      {v && <Card kind="vt" title={<>{cursoDe(db, v.curso).corto} · {v.titulo} <BadgeEnc e={v} hoy={hoy} /></>}><Resultados e={v} contraste /></Card>}
-    </>
-  );
-}
-
 /* ---------- Estudiante / delegado ---------- */
 function EncEstudiante() {
   const { state, dispatch, db, user, toast } = useApp();
@@ -192,6 +178,7 @@ function EncEstudiante() {
   return (
     <>
       <Titulo sub="Responde considerando tus pendientes en todos tus cursos. Tus respuestas son anónimas; el sistema solo registra que participaste.">Encuestas de carga</Titulo>
+      <CardSemanalEstudiante />
       {delDe.length > 0 && <div className="mb-3"><div className="text-xs text-stone-500 mb-1.5">Filtrar por curso (eres delegado/a de {delDe.length}) · los delegados responden como cualquier estudiante, no crean encuestas</div>
         <Chips valor={fc} onChange={setFc} opciones={[{ v: 'TODOS', label: 'Todos mis cursos' }, ...delDe.map((c) => ({ v: c, label: cursoDe(db, c).corto }))]} /></div>}
       <div className="flex flex-wrap gap-2 mb-3">{[['todas', 'Todas'], ['abierta', 'Abiertas'], ['programada', 'Próximas'], ['cerrada', 'Cerradas']].map(([k, t]) => (

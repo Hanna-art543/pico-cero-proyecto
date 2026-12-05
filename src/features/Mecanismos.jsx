@@ -6,7 +6,7 @@ const B = { i: <Badge kind="impl">Implementada</Badge>, p: <Badge kind="parc">Pa
 const FUNCIONES = [
   ['Límite por curso: 3 exámenes + 1 sustitutorio (después solo se cambian fechas)', 'i'],
   ['Plan de estudios cargado desde .txt y periodos A/B con ciclos, apertura de cursos, docentes y matrícula', 'i'], ['Carga masiva del periodo desde archivo .txt (validación por línea)', 'i'],
-  ['Cronograma general, feriados y carga CSV/JSON con la fila que falla', 'i'], ['Plantilla CSV descargable', 'i'], ['Cronogramas individuales y actualización automática', 'i'],
+  ['Feriados del periodo (coordinación) y calendario del cronograma (docentes)', 'i'], ['Encuesta semanal por semestre (1–5) y carga académica de coordinación basada en ella', 'i'], ['Cronogramas individuales y actualización automática', 'i'],
   ['Registro y edición de actividades con peso 1–5', 'i'], ['Grafo en capas y Dijkstra con recomendación en tiempo real (núcleo puro y probado)', 'i'], ['Escenario del caso del documento con autotest', 'i'],
   ['Historial de ejecuciones del algoritmo', 'i'], ['Encuestas: crear, configurar preguntas, publicar, responder, procesar y reportar', 'i'], ['Seguimiento del delegado: participación, recordatorios y avisos', 'i'],
   ['Inicio de sesión por rol, permisos centralizados y persistencia en el navegador', 'i'], ['Reporte del ciclo (.txt)', 'i'], ['Sílabo por curso: documento adjunto (PDF/DOCX, en el navegador) y evaluaciones desde .txt con validación', 'i'], ['Valores de K, λ, β, μ y umbrales del semáforo (falta calibrar con el grupo)', 'p'],

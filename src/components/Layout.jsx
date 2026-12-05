@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useApp } from '../state/AppContext.jsx';
 import { MENU, NOMBRES, ROLES } from '../state/permisos.js';
 import { nombreUsuario, SEMACT, alcance, esEst, cursoDe } from '../state/selectors.js';
-import { fmt, fmtL, afecta, addDays, estadoEnc } from '../core/index.js';
+import { fmt, fmtL, afecta, addDays, estadoEnc, semanasSem, estadoSemanal, cicloEstudiante, regSemanal } from '../core/index.js';
 import { Btn, Chips, Peso } from './ui.jsx';
 import Guia from './Guia.jsx';
 
@@ -17,7 +17,9 @@ function PanelLateral({ irA }) {
   const { state, dispatch, db, rol, user } = useApp();
   const hoy = state.hoy, est = esEst(rol), A = alcance(state, null);
   const prox = db.acts.filter((a) => A.cursos.includes(a.curso) && (!est || afecta(a, user, db)) && a.fecha >= hoy && a.fecha <= addDays(hoy, 21)).sort((a, b) => a.fecha.localeCompare(b.fecha)).slice(0, 5);
-  const abiertas = db.encuestas.filter((e) => A.cursos.includes(e.curso) && estadoEnc(e, hoy) === 'abierta');
+  const yoE = est && db.estudiantes.find((x) => x.id === user), cic = yoE && cicloEstudiante(state.plan, db, yoE), wAb = cic && semanasSem(db).find((w) => estadoSemanal(w, hoy) === 'abierta');
+  const semPend = wAb && !regSemanal(db, wAb.ini, cic).part.includes(user) ? 1 : 0;
+  const abiertas = [...db.encuestas.filter((e) => A.cursos.includes(e.curso) && estadoEnc(e, hoy) === 'abierta'), ...Array(semPend).fill({})];
   const notifs = state.notifs.filter((n) => n.para === user && !n.leida && n.sem === state.activo);
   return (
     <aside data-tour="rail" className="hidden xl:block w-72 shrink-0 p-6 pl-0 space-y-6 text-sm">

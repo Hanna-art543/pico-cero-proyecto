@@ -13,3 +13,4 @@ export * from './caso.js';
 export * from './limites.js';
 export * from './plan.js';
 export * from './silabo.js';
+export * from './semanal.js';

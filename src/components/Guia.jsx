@@ -13,7 +13,7 @@ const EST = [
   MENU_PASO,
   { vista: 'mio', target: 'pagina', titulo: 'Mi cronograma', txt: 'Calendario con tus actividades y tu carga de cada día. Es de solo lectura: las fechas las define el docente.' },
   { vista: 'miscursos', target: 'pagina', titulo: 'Mis cursos y sílabos', txt: 'Tus cursos con sus actividades. Si el docente adjuntó el sílabo, aparece arriba a la derecha de cada curso con «Ver» y «Descargar».' },
-  { vista: 'encuestas', target: 'pagina', titulo: 'Encuestas de carga', txt: 'Antes de cada actividad se abre una encuesta de 1 a 5. Tus respuestas son anónimas: solo se registra que participaste.' },
+  { vista: 'encuestas', target: 'pagina', titulo: 'Encuestas de carga', txt: 'Arriba está la encuesta semanal de tu semestre: cada viernes se abre «¿Qué tal fue tu semana?» (1 a 5) y la respondes hasta el domingo. Debajo aparecen las encuestas de tus cursos, antes de cada actividad. Todo es anónimo: solo se registra que participaste.' },
   RAIL, FIN,
 ];
 
@@ -42,9 +42,10 @@ const PASOS = {
     { vista: 'ciclo', target: 'pagina', titulo: 'Estado del ciclo', txt: 'Indicadores por curso, encuestas del semestre y las últimas ejecuciones del algoritmo. Puedes descargar el reporte.' },
     MENU_PASO,
     { vista: 'semestres', target: 'pagina', titulo: 'Periodos y plan de estudios', txt: 'Carga el plan de estudios una vez. Luego crea el periodo (A = ciclos impares, B = pares), abre los cursos de cada ciclo, asígnales docente y matricula a los estudiantes.' },
-    { vista: 'semestres', target: 'pagina', titulo: 'Sílabo por curso', txt: 'En cada curso abierto, el botón «Sílabo» te deja adjuntar el documento y cargar sus evaluaciones desde un .txt validado. Los docentes también pueden hacerlo en sus propios cursos.' },
-    { vista: 'cronograma', target: 'pagina', titulo: 'Cronograma general', txt: 'Carga evaluaciones (CSV) y feriados. No se aceptan más de 3 exámenes y 1 sustitutorio por curso.' },
-    { vista: 'carga', target: 'pagina', titulo: 'Carga académica', txt: 'Mapa de calor por semanas y detección de colisiones entre cursos.' },
+    { vista: 'semestres', target: 'pagina', titulo: 'Sílabo por curso', txt: 'En cada curso abierto, el botón «Sílabo» te deja adjuntar el documento y cargar sus evaluaciones desde un .txt validado (máx. 3 exámenes + 1 sustitutorio por curso). Los docentes también pueden hacerlo en sus propios cursos.' },
+    { vista: 'feriados', target: 'pagina', titulo: 'Feriados', txt: 'Registra los feriados y días no disponibles del periodo. El algoritmo y las validaciones los excluyen. El cronograma de actividades lo manejan los docentes, no coordinación.' },
+    { vista: 'carga', target: 'pagina', titulo: 'Carga académica por semestre', txt: 'Elige un semestre (por ejemplo IV) y mira el promedio semanal que marcaron sus estudiantes en la encuesta «¿Qué tal fue tu semana?», con participación, semana más cargada y detalle por semana.' },
+    { vista: 'encuestas', target: 'pagina', titulo: 'Encuestas semanales', txt: 'Cada viernes se abre una encuesta por semestre y cierra el domingo. Aquí consultas, semana por semana, el promedio, la distribución de respuestas y cuántos participaron. Las respuestas son anónimas.' },
     { vista: 'mecanismos', target: 'pagina', titulo: 'Mecanismos y formatos', txt: 'Aquí está el formato de los archivos .txt (periodo y sílabo), el estado de las funciones y el autotest del caso del documento.' },
     RAIL, FIN,
   ],

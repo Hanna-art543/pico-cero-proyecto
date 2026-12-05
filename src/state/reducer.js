@@ -1,4 +1,4 @@
-import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB, validarLimite } from '../core/index.js';
+import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB, validarLimite, semanasSem, estadoSemanal, cicloEstudiante } from '../core/index.js';
 import { PREG_BASE, estadoInicial } from './seed.js';
 
 const clone = (o) => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
@@ -56,9 +56,16 @@ export function reducer(state, a) {
       db.encuestas.forEach((e) => { if (e.actId === a.id) e.actId = null; });
       addLog(s, `Se eliminó «${x.nombre}» (${nomCurso(db, x.curso)}).`); break;
     }
-    case 'ACTS_IMPORT': {
-      a.acts.forEach((x) => db.acts.push({ id: 'A' + (++db.seq), ...x }));
-      addLog(s, `Coordinación importó ${a.acts.length} actividades al cronograma general (filas con error omitidas).`); break;
+    case 'SEMANAL_RESPOND': {
+      const est = db.estudiantes.find((x) => x.id === s.sesion.user), w = semanasSem(db).find((x) => x.ini === a.ini);
+      if (!est || !w || estadoSemanal(w, s.hoy) !== 'abierta') return state;
+      const ciclo = cicloEstudiante(s.plan, db, est), v = +a.v;
+      if (!ciclo || !(Number.isInteger(v) && v >= 1 && v <= 5)) return state;
+      db.semanal = db.semanal || {}; db.semanal[w.ini] = db.semanal[w.ini] || {};
+      const r = (db.semanal[w.ini][ciclo] = db.semanal[w.ini][ciclo] || { resp: [], part: [] });
+      if (r.part.includes(est.id)) return state;
+      r.part.push(est.id); r.resp.push(v);   // la respuesta se guarda sin el autor: solo queda registrado que participó
+      break;
     }
     case 'FERIADO_ADD': if (!db.holidays.some((h) => h.fecha === a.fecha)) { db.holidays.push({ fecha: a.fecha, nombre: a.nombre, tipo: a.tipo }); db.holidays.sort((x, y) => x.fecha.localeCompare(y.fecha)); addLog(s, `Coordinación registró el feriado ${fmt(a.fecha)} (${a.nombre}).`); } break;
     case 'FERIADO_DEL': db.holidays = db.holidays.filter((h) => h.fecha !== a.fecha); addLog(s, `Coordinación quitó el feriado ${fmt(a.fecha)}.`); break;
