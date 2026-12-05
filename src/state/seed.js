@@ -1,5 +1,6 @@
 import sem2026B from '../data/semestre_2026B.txt?raw';
-import { parseTxt, construirDB, fechasEncuesta, PRM_DEF } from '../core/index.js';
+import planTxt from '../data/plan_estudios.txt?raw';
+import { parseTxt, parsePlan, construirDB, fechasEncuesta, PRM_DEF } from '../core/index.js';
 
 export const PREG_BASE = { id: 'q1', tipo: 'escala', texto: '¿Qué tan alta es tu carga académica en estos días, considerando tus pendientes en todos tus cursos? (1 = muy baja, 5 = muy alta)', base: true };
 
@@ -19,12 +20,14 @@ function precargarEncuestas(db) {
     [{ q1: 4, q2: 'Viernes' }, { q1: 3, q2: 'Mantener la fecha' }, { q1: 4, q2: 'Viernes' }, { q1: 3, q2: 'Lunes' }]);
 }
 
+export const planInicial = () => ({ ...parsePlan(planTxt).plan, fuente: 'plan_estudios.txt (precargado)' });
+
 export function estadoInicial() {
   const r = parseTxt(sem2026B), db = construirDB(r.datos);
   precargarEncuestas(db);
   const s = r.datos.semestre;
   return {
-    v: 1, sesion: null, hoy: '2026-11-04', prm: { ...PRM_DEF }, activo: s.id,
+    v: 1, plan: planInicial(), sesion: null, hoy: '2026-11-04', prm: { ...PRM_DEF }, activo: s.id,
     semestres: [{ id: s.id, nombre: s.nombre, inicio: s.inicio, fin: s.fin, creado: 'Precargado desde semestre_2026B.txt' }],
     dbs: { [s.id]: db }, ejec: [], notifs: [], avisos: [], ultimo: null,
     log: [{ t: 'Inicio', txt: 'Coordinación cargó el semestre 2026-B desde semestre_2026B.txt (cursos, estudiantes, feriados y evaluaciones).' }],

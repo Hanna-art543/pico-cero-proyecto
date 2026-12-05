@@ -11,3 +11,4 @@ export * from './dias.js';
 export * from './csv.js';
 export * from './caso.js';
 export * from './limites.js';
+export * from './plan.js';

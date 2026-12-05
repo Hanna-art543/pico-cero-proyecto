@@ -5,7 +5,7 @@ import { Titulo, Card, Badge, Formula, Tabla } from '../components/ui.jsx';
 const B = { i: <Badge kind="impl">Implementada</Badge>, p: <Badge kind="parc">Parcial</Badge>, n: <Badge kind="pend">Pendiente</Badge>, r: <Badge kind="reem">Reemplazada</Badge> };
 const FUNCIONES = [
   ['Límite por curso: 3 exámenes + 1 sustitutorio (después solo se cambian fechas)', 'i'],
-  ['Gestión de semestres (crear, activar, eliminar) y registro de cursos', 'i'], ['Carga masiva del semestre desde archivo .txt (validación por línea)', 'i'],
+  ['Plan de estudios cargado desde .txt y periodos A/B con ciclos, apertura de cursos, docentes y matrícula', 'i'], ['Carga masiva del periodo desde archivo .txt (validación por línea)', 'i'],
   ['Cronograma general, feriados y carga CSV/JSON con la fila que falla', 'i'], ['Plantilla CSV descargable', 'i'], ['Cronogramas individuales y actualización automática', 'i'],
   ['Registro y edición de actividades con peso 1–5', 'i'], ['Grafo en capas y Dijkstra con recomendación en tiempo real (núcleo puro y probado)', 'i'], ['Escenario del caso del documento con autotest', 'i'],
   ['Historial de ejecuciones del algoritmo', 'i'], ['Encuestas: crear, configurar preguntas, publicar, responder, procesar y reportar', 'i'], ['Seguimiento del delegado: participación, recordatorios y avisos', 'i'],
@@ -39,7 +39,13 @@ export default function Mecanismos() {
 β     = castigo por adelantar (más cuanto más pesada)
 μ     = castigo por estudiante que supera K`}</Formula></Card>
       </div>
-      <Card title="Formato de los archivos .txt"><Formula>{`SEMESTRE|id|nombre|inicio|fin
+      <Card title="Formato del plan de estudios (.txt)"><Formula>{`PRIMER AÑO
+Primer Semestre
+1. 2501101 | ÁLGEBRA LINEAL | 4 créditos
+2. 2504261 | MACHINE LEARNING I (E) | 4 créditos     ← (E) = electivo
+...
+Segundo Semestre ... SEGUNDO AÑO ...`}</Formula></Card>
+      <Card title="Formato de los archivos .txt del periodo"><Formula>{`SEMESTRE|id|nombre|inicio|fin
 DOCENTE|id|nombre completo|días disponibles (1..5)
 CURSO|id|nombre|nombre corto|código|créditos|docentes (id;id)|horario|externo (0/1)
 ESTUDIANTE|id|nombre|cursos (id;id)|delegado de (id;id)

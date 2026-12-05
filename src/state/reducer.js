@@ -129,6 +129,37 @@ export function reducer(state, a) {
       db.estudiantes.forEach((e) => { e.cursos = e.cursos.filter((x) => x !== a.id); e.delegadoDe = (e.delegadoDe || []).filter((x) => x !== a.id); });
       addLog(s, `Coordinación eliminó el curso ${c.corto} con sus actividades y encuestas.`); break;
     }
+    case 'PLAN_SET': {
+      s.plan = { ...a.plan, fuente: a.nombre || 'archivo .txt' };
+      addLog(s, `Coordinación cargó el plan de estudios desde ${s.plan.fuente} (${a.plan.ciclos.length} ciclos, ${a.plan.cursos.length} cursos).`); break;
+    }
+    case 'CURSO_DOCENTES': {
+      const c = db.cursos.find((x) => x.id === a.id); if (!c) break;
+      c.docentes = [...a.docentes];
+      addLog(s, `Coordinación asignó docente(s) a ${c.corto}: ${a.docentes.map((d) => (db.docentes[d] || { nombre: d }).nombre).join(', ') || 'ninguno'}.`); break;
+    }
+    case 'DOCENTE_ADD': {
+      const partes = a.completo.trim().split(/\s+/);
+      let id = partes.map((w) => w[0]).join('').toUpperCase().slice(0, 3) || 'D', k = 1; const base = id;
+      while (db.docentes[id]) id = base + (++k);
+      db.docentes[id] = { nombre: partes.slice(0, 1).concat(partes.length > 2 ? partes.slice(-2, -1) : partes.slice(1, 2)).join(' '), completo: a.completo.trim(), disp: a.disp && a.disp.length ? [...a.disp] : [1, 2, 3, 4, 5] };
+      s.ultimoDocente = id; addLog(s, `Coordinación registró al docente ${db.docentes[id].completo}.`); break;
+    }
+    case 'ESTUDIANTES_ADD': {
+      let n = Math.max(0, ...db.estudiantes.map((e) => +(/^E(\d+)$/.exec(e.id) || [0, 0])[1]));
+      a.nombres.forEach((nombre) => db.estudiantes.push({ id: 'E' + String(++n).padStart(2, '0'), nombre, cursos: [], delegadoDe: [] }));
+      addLog(s, `Coordinación registró ${a.nombres.length} estudiante(s).`); break;
+    }
+    case 'MATRICULA_SET': {
+      const c = db.cursos.find((x) => x.id === a.curso); if (!c) break;
+      const sel = new Set(a.estudiantes);
+      db.estudiantes.forEach((e) => {
+        const esta = e.cursos.includes(a.curso);
+        if (sel.has(e.id) && !esta) e.cursos.push(a.curso);
+        if (!sel.has(e.id) && esta) { e.cursos = e.cursos.filter((x) => x !== a.curso); e.delegadoDe = (e.delegadoDe || []).filter((x) => x !== a.curso); }
+      });
+      addLog(s, `Coordinación actualizó la matrícula de ${c.corto}: ${sel.size} estudiantes.`); break;
+    }
     default: return state;
   }
   return s;

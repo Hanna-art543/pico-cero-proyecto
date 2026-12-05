@@ -33,3 +33,39 @@ test('Dijkstra genérico: camino más corto en un grafo pequeño', () => {
   const g = { nodes: ['A', 'B', 'C'], adj: { A: [['B', 5], ['C', 1]], C: [['B', 1]], B: [] } };
   assert.equal(dijkstra(g, 'A').dist.B, 2);
 });
+
+import { parsePlan, infoPeriodo, etiquetaCiclo, titulo, siglas, ofertaDe, cursoDesdePlan } from '../index.js';
+const planTxt = readFileSync(new URL('./fixtures/plan_estudios.txt', import.meta.url), 'utf8');
+test('plan de estudios: 10 ciclos, 87 cursos, 24 electivos', () => {
+  const r = parsePlan(planTxt);
+  assert.equal(r.ok, true, JSON.stringify(r.errores));
+  assert.deepEqual(r.plan.ciclos.map((c) => c.cursos.length), [7, 7, 8, 7, 8, 7, 7, 12, 13, 11]);
+  assert.equal(r.plan.cursos.length, 87);
+  assert.equal(r.plan.cursos.filter((c) => c.electivo).length, 24);
+  assert.equal(new Set(r.plan.cursos.map((c) => c.codigo)).size, 87);
+  const ihc = r.plan.cursos.find((c) => c.codigo === '2502226');
+  assert.deepEqual([ihc.nombre, ihc.cr, ihc.ciclo, ihc.anio], ['Interacción Humano Computador', 3, 4, 2]);
+});
+test('plan: detecta códigos repetidos, semestre fuera de año y líneas raras', () => {
+  const r = parsePlan('PRIMER AÑO\nTercer Semestre\n1. 2501101 | A | 4 créditos\nPrimer Semestre\n1. 2501101 | B | 4 créditos\nhola');
+  assert.equal(r.ok, false);
+  assert.equal(r.errores.length, 3);
+});
+test('periodos: A = ciclos impares, B = pares', () => {
+  assert.deepEqual(infoPeriodo('2026-B').ciclos, [2, 4, 6, 8, 10]);
+  assert.deepEqual(infoPeriodo('2027-a').ciclos, [1, 3, 5, 7, 9]);
+  assert.equal(infoPeriodo('2026'), null);
+  assert.equal(etiquetaCiclo(4), 'Año 2 · Ciclo IV');
+});
+test('títulos y siglas', () => {
+  assert.equal(titulo('MANTENIMIENTO, CONFIGURACIÓN, DESPLIEGUE Y EVOLUCIÓN DE SOFTWARE'), 'Mantenimiento, Configuración, Despliegue y Evolución de Software');
+  assert.equal(titulo('BASE DE DATOS NOSQL'), 'Base de Datos NoSQL');
+  assert.equal(titulo('ESTRUCTURAS DISCRETAS II'), 'Estructuras Discretas II');
+  assert.equal(siglas('Gestión de Proyectos'), 'GP');
+});
+test('el curso del periodo se enlaza con el plan por código', () => {
+  const pc = parsePlan(planTxt).plan.cursos.find((c) => c.codigo === '2504252');
+  const c = cursoDesdePlan(pc, ['WB']);
+  assert.equal(ofertaDe({ cursos: [c] }, pc).id, '2504252');
+  assert.equal(ofertaDe({ cursos: [] }, pc), null);
+});

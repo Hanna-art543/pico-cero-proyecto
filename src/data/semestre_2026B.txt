@@ -16,7 +16,7 @@ DOCENTE|WB|William Milton Bornas Rios|1,2,3,4,5
 DOCENTE|PR|Pedro Alex Rodríguez González|1,2,3,4
 DOCENTE|OR|Oscar Alberto Ramírez Valdez|1,2,3,4,5
 DOCENTE|AQ|Antonia Quispe Mamani|1,2,3,4,5
-CURSO|AC|Arquitectura de Computadoras|Arquitectura|1702227|3|PR|Teoría lun 10:40–13:10; laboratorio 2 h|0
+CURSO|AC|Arquitectura de Computadoras|Arquitectura|2502224|3|PR|Teoría lun 10:40–13:10; laboratorio 2 h|0
 CURSO|IHC|Interacción Humano Computador|IHC|2502226|3|WB|Mié 07:00–09:40; Mar 15:50–18:30; Mié 16:40–19:20|0
 CURSO|OYM|Organización y Métodos|OyM|2502227|3|WB;OR|Mié 09:40–11:30 y Vie 10:40–12:20; Lun y Vie 17:40–19:20; Mar y Jue 18:30–20:10|0
 CURSO|EST|Estadística Matemática|Estadística|2502223|4|AQ|Lun y Jue 08:50–10:30; Lun y Vie 15:50–17:30|0

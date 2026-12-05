@@ -36,10 +36,10 @@ const PASOS = {
     RAIL, FIN,
   ],
   coord: [
-    BIENVENIDA('administrar el semestre y supervisar la carga'),
+    BIENVENIDA('administrar el periodo y supervisar la carga'),
     { vista: 'ciclo', target: 'pagina', titulo: 'Estado del ciclo', txt: 'Indicadores por curso, encuestas del semestre y las últimas ejecuciones del algoritmo. Puedes descargar el reporte.' },
     MENU_PASO,
-    { vista: 'semestres', target: 'pagina', titulo: 'Semestres y cursos', txt: 'Crea semestres, impórtalos desde un archivo .txt, actívalos y registra cursos.' },
+    { vista: 'semestres', target: 'pagina', titulo: 'Periodos y plan de estudios', txt: 'Carga el plan de estudios una vez. Luego crea el periodo (A = ciclos impares, B = pares), abre los cursos de cada ciclo, asígnales docente y matricula a los estudiantes.' },
     { vista: 'cronograma', target: 'pagina', titulo: 'Cronograma general', txt: 'Carga evaluaciones (CSV) y feriados. No se aceptan más de 3 exámenes y 1 sustitutorio por curso.' },
     { vista: 'carga', target: 'pagina', titulo: 'Carga académica', txt: 'Mapa de calor por semanas y detección de colisiones entre cursos.' },
     RAIL, FIN,

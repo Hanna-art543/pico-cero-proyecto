@@ -22,14 +22,14 @@ export default function Ciclo() {
     ...filas.map((f) => `${f.c.corto}: ${f.S} matric., ${f.acts} actividades, ${f.enc} encuestas, participación ${f.part == null ? '—' : pc(100 * f.part)}, ${f.ejec} ejecuciones, carga máx. ${pc(f.max)}, ${f.rojos} días en rojo`)].join('\n'));
   return (
     <>
-      <Titulo sub={`Semestre ${state.activo} · hoy simulado ${fmt(hoy)}`}>Estado del ciclo académico y reportes</Titulo>
+      <Titulo sub={`Periodo ${state.activo} · hoy simulado ${fmt(hoy)}`}>Estado del ciclo académico y reportes</Titulo>
       <Kpis><Kpi valor={db.cursos.length} label="Cursos" /><Kpi valor={db.estudiantes.length} label="Estudiantes" /><Kpi valor={db.acts.length} label="Actividades" /><Kpi valor={pub.length} label="Encuestas publicadas" /></Kpis>
       <Card title="Reporte por curso" right={<Btn sm onClick={descargar}>⬇ Descargar reporte del ciclo (.txt)</Btn>}>
         <Tabla><thead><tr><th>Curso</th><th>Docente(s)</th><th>Matric.</th><th>Actividades</th><th>Encuestas</th><th>Participación media</th><th>Ejecuciones</th><th>Carga máx. del grupo</th><th>Días en rojo</th></tr></thead>
           <tbody>{filas.map((f) => <tr key={f.c.id}><td>{f.c.corto}</td><td className="text-xs">{f.c.docentes.map((d) => (db.docentes[d] || { nombre: d }).nombre).join(', ')}</td><td>{f.S}</td><td>{f.acts}</td><td>{f.enc}</td><td>{f.part == null ? '—' : pc(100 * f.part)}</td><td>{f.ejec}</td><td>{pc(f.max)}</td><td>{f.rojos}</td></tr>)}</tbody></Tabla>
       </Card>
       <div className="grid lg:grid-cols-2 gap-4">
-        <Card title="Encuestas del semestre">
+        <Card title="Encuestas del periodo">
           {pub.length ? <Tabla><thead><tr><th>Curso</th><th>Encuesta</th><th>Estado</th><th>Resp.</th><th>Vm</th></tr></thead><tbody>{pub.map((e) => { const s = statsEnc(db, e); return <tr key={e.id}><td>{cursoDe(db, e.curso).corto}</td><td className="text-xs">{e.titulo}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{s.n}/{s.N}</td><td>{s.n ? r2(s.vm) : '—'}</td></tr>; })}</tbody></Tabla> : <p className="text-sm text-stone-500">Aún no hay encuestas publicadas.</p>}
         </Card>
         <Card title="Últimas ejecuciones del algoritmo">

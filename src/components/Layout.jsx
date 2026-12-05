@@ -24,7 +24,7 @@ function PanelLateral({ irA }) {
       <div>
         <div className="text-xs text-stone-400">Hoy (simulado)</div>
         <div className="text-lg font-semibold text-stone-800">{fmtL(hoy)}</div>
-        <div className="text-xs text-stone-500">Semestre {state.activo}</div>
+        <div className="text-xs text-stone-500">Periodo {state.activo}</div>
       </div>
       <div>
         <div className="text-xs font-medium text-stone-400 mb-2">Próximas actividades</div>

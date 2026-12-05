@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, useEffect, useState, useCallback, useMemo } from 'react';
 import { reducer } from './reducer.js';
-import { estadoInicial } from './seed.js';
+import { estadoInicial, planInicial } from './seed.js';
 import { PERMISOS } from './permisos.js';
 import { DB } from './selectors.js';
 import Modal from '../components/Modal.jsx';
@@ -10,7 +10,7 @@ const Ctx = createContext(null);
 const TITULOS = { o: 'Listo', e: 'No se pudo completar', w: 'Atención', i: 'Información' };
 
 function cargar() {
-  try { const s = localStorage.getItem(KEY); if (s) { const o = JSON.parse(s); if (o && o.v === 1) return o; } } catch { /* sin almacenamiento */ }
+  try { const s = localStorage.getItem(KEY); if (s) { const o = JSON.parse(s); if (o && o.v === 1) return o.plan ? o : { ...o, plan: planInicial() }; } } catch { /* sin almacenamiento */ }
   return estadoInicial();
 }
 
