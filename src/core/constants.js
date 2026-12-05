@@ -1,4 +1,4 @@
-export const TIPOS = { examen: 'Examen', evaluacion: 'Evaluación continua', trabajo: 'Trabajo', tarea: 'Tarea', practica: 'Práctica', proyecto: 'Proyecto', otra: 'Otra' };
+export const TIPOS = { examen: 'Examen', sustitutorio: 'Sustitutorio', evaluacion: 'Evaluación continua', trabajo: 'Trabajo', tarea: 'Tarea', practica: 'Práctica', proyecto: 'Proyecto', otra: 'Otra' };
 
 export const PESOS = [
   { p: 1, n: 'Muy baja', e: 'Control de lectura breve, tarea corta' },
@@ -12,4 +12,4 @@ export const PESOS = [
 export const PRM_DEF = { W: 2, lambda: 5, beta: 1, mu: 20, K: 10, G: 3, verde: 40, rojo: 70, antExamen: 7, antTrabajo: 3 };
 
 /** Qué tipos de actividad usan la ventana de encuesta de "examen" o de "trabajo" (PDF1 §6). */
-export const ENCUESTA_TIPO = { examen: 'examen', trabajo: 'trabajo', practica: 'trabajo', proyecto: 'trabajo' };
+export const ENCUESTA_TIPO = { examen: 'examen', sustitutorio: 'examen', trabajo: 'trabajo', practica: 'trabajo', proyecto: 'trabajo' };

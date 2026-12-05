@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../state/AppContext.jsx';
-import { alcance, esEst, cursoDe } from '../state/selectors.js';
+import { alcance, esEst, cursoDe, colorCurso } from '../state/selectors.js';
 import { mapaPuntos, cargaGrupo, puntos, diasHabiles, addDays, fmtL, tono, enSem } from '../core/index.js';
 import { Titulo, Card, Semaforo, Tabla, Formula, Dot, pc } from '../components/ui.jsx';
 import { Barras, MapaCalor } from '../components/charts.jsx';
@@ -27,16 +27,16 @@ export default function Carga() {
       {!esEst(rol) && <div className="mb-3"><GrupoSelect db={db} valor={A.grupo} onChange={setGrupo} cursos={A.cursos} conTodos={rol === 'coord'} /></div>}
       <Card title="Mapa de calor: días × semanas (G(d) en %)">
         <MapaCalor db={db} S={A.S} m={m} prm={prm} />
-        <p className="text-xs text-slate-500 mt-2">Verde &lt; {prm.verde} % · amarillo {prm.verde}–{prm.rojo - 1} % · rojo ≥ {prm.rojo} % · tramado = feriado. {rol === 'docente' && 'Solo datos agregados del grupo.'}</p>
+        <p className="text-xs text-stone-500 mt-2">Verde &lt; {prm.verde} % · amarillo {prm.verde}–{prm.rojo - 1} % · rojo ≥ {prm.rojo} % · tramado = feriado. {rol === 'docente' && 'Solo datos agregados del grupo.'}</p>
       </Card>
       {!esEst(rol) && (
         <>
           <div className="grid md:grid-cols-2 gap-4">
-            <Card title="Carga del grupo por día (próximas 4 semanas)">{serie.length ? <Barras data={serie} prm={prm} /> : <p className="text-sm text-slate-500">Sin días hábiles restantes.</p>}</Card>
+            <Card title="Carga del grupo por día (próximas 4 semanas)">{serie.length ? <Barras data={serie} prm={prm} /> : <p className="text-sm text-stone-500">Sin días hábiles restantes.</p>}</Card>
             <Card title="Días en pico">
               {picos.length ? <Tabla><thead><tr><th>Día</th><th>Carga</th><th>Sobre K</th></tr></thead><tbody>{picos.map((x) => (
                 <tr key={x.d}><td>{fmtL(x.d)}</td><td>{pc(x.v)} <Semaforo t={tono(prm, x.v)} /></td><td>{A.S.filter((s) => puntos(m, s, x.d) > K).length} de {A.S.length}</td></tr>))}</tbody></Tabla>
-                : <p className="text-sm text-slate-500">Sin picos.</p>}
+                : <p className="text-sm text-stone-500">Sin picos.</p>}
             </Card>
           </div>
           {U && (rol === 'coord' || A.cursos.includes(U.curso)) && (
@@ -53,7 +53,7 @@ export default function Carga() {
               {sem.map((s, i) => {
                 let y = ih + 20; const x = 40 + i * (bw + 10);
                 return <g key={s.w}>
-                  {s.por.map((v, j) => { const hh = (ih * v) / mx; y -= hh; return v ? <rect key={j} x={x} y={y} width={bw} height={hh} fill={cs[j].color}><title>{`Semana ${s.w} · ${cs[j].corto}: ${v} pts`}</title></rect> : null; })}
+                  {s.por.map((v, j) => { const hh = (ih * v) / mx; y -= hh; return v ? <rect key={j} x={x} y={y} width={bw} height={hh} fill={colorCurso(db, cs[j].id)}><title>{`Semana ${s.w} · ${cs[j].corto}: ${v} pts`}</title></rect> : null; })}
                   {s.col && <text x={x + bw / 2} y={y - 4} textAnchor="middle" style={{ fill: '#C62828', fontWeight: 700 }}>⚠</text>}
                   <text x={x + bw / 2} y={ih + 34} textAnchor="middle">S{s.w}</text>
                 </g>;
@@ -61,7 +61,7 @@ export default function Carga() {
               <line className="ax" x1="36" x2={W} y1={ih + 20} y2={ih + 20} />
             </svg>
           </div>
-          <div className="flex flex-wrap gap-3 text-xs">{cs.map((c) => <span key={c.id}><Dot color={c.color} />{c.corto}</span>)}<span className="text-red-700">⚠ Colisión: 2 o más cursos con carga alta (≥ 5 pts) la misma semana</span></div>
+          <div className="flex flex-wrap gap-3 text-xs">{cs.map((c) => <span key={c.id}><Dot color={colorCurso(db, c.id)} />{c.corto}</span>)}<span className="text-red-700">⚠ Colisión: 2 o más cursos con carga alta (≥ 5 pts) la misma semana</span></div>
           {sem.some((s) => s.col) && <p className="text-sm text-red-800 mt-2">Colisión en: {sem.filter((s) => s.col).map((s) => `semana ${s.w} (${cs.filter((c, j) => s.por[j] >= 5).map((c) => c.corto).join(' + ')})`).join(' · ')}</p>}
         </Card>
       )}

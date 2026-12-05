@@ -3,7 +3,10 @@ import { matriculados } from '../core/index.js';
 export const DB = (st) => st.dbs[st.activo];
 export const SEMACT = (st) => st.semestres.find((s) => s.id === st.activo);
 export const esEst = (rol) => rol === 'estudiante' || rol === 'delegado';
-export const cursoDe = (db, id) => db.cursos.find((c) => c.id === id) || { id, nombre: id, corto: id, color: '#888', docentes: [] };
+/** Colores de curso dentro de la paleta: guinda y neutros (los colores propios de cada curso en los datos se ignoran). */
+export const TONOS_CURSO = ['#781D32', '#A64D63', '#44403C', '#78716C', '#5B2A36', '#8C6B73'];
+export const colorCurso = (db, id) => TONOS_CURSO[Math.max(0, db.cursos.findIndex((c) => c.id === id)) % TONOS_CURSO.length];
+export const cursoDe = (db, id) => { const c = db.cursos.find((x) => x.id === id); return c ? { ...c, color: colorCurso(db, id) } : { id, nombre: id, corto: id, color: '#78716C', docentes: [] }; };
 export const yo = (st) => DB(st).estudiantes.find((s) => s.id === st.sesion?.user);
 
 export function usuarios(st, rol) {

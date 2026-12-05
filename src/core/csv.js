@@ -1,5 +1,6 @@
 import { validISO, isWeekend } from './dates.js';
 import { feriado, enSem } from './model.js';
+import { validarLimite } from './limites.js';
 
 export const CSV_EJEMPLO = `curso,actividad,tipo,fecha,peso
 IHC,Práctica de usabilidad,practica,2026-10-14,3
@@ -25,11 +26,12 @@ export function parsearCSV(txt) {
   return { filas: L.slice(1).map((l) => { const v = l.split(sep), o = {}; hd.forEach((k, i) => { o[k] = (v[i] || '').trim(); }); return o; }) };
 }
 
-const TIPO_N = { examen: 'examen', trabajo: 'trabajo', tarea: 'tarea', practica: 'practica', 'práctica': 'practica', otra: 'otra', proyecto: 'proyecto', evaluacion: 'evaluacion' };
-const PESO_DEF = { examen: 5, trabajo: 3, practica: 3, proyecto: 5, evaluacion: 3, tarea: 2, otra: 2 };
+const TIPO_N = { examen: 'examen', sustitutorio: 'sustitutorio', trabajo: 'trabajo', tarea: 'tarea', practica: 'practica', 'práctica': 'practica', otra: 'otra', proyecto: 'proyecto', evaluacion: 'evaluacion' };
+const PESO_DEF = { examen: 5, sustitutorio: 5, trabajo: 3, practica: 3, proyecto: 5, evaluacion: 3, tarea: 2, otra: 2 };
 
 /** Valida fila por fila e indica cuál falla y por qué (PDF1 §3, validación de datos). */
 export function validarFilas(db, filas) {
+  const extra = [];  // actividades de examen aceptadas antes en este mismo archivo
   return filas.map((o, i) => {
     const e = [], fila = i + 2;
     ['curso', 'actividad', 'tipo', 'fecha'].forEach((k) => { if (!String(o[k] ?? '').trim()) e.push(`campo «${k}» vacío`); });
@@ -48,6 +50,11 @@ export function validarFilas(db, filas) {
     const peso = o.peso ? +o.peso : (PESO_DEF[t] || 2);
     if (!(Number.isInteger(peso) && peso >= 1 && peso <= 5)) e.push('peso fuera de 1–5');
     if (c && fecha && db.acts.some((a) => a.curso === c.id && a.nombre === String(o.actividad) && a.fecha === fecha)) e.push('registro duplicado (ya existe)');
+    if (c && t && !e.length) {
+      const L = validarLimite({ acts: [...db.acts, ...extra] }, { curso: c.id, tipo: t, nombre: String(o.actividad) });
+      if (!L.ok) e.push(L.clase === 'sustitutorio' ? `el curso ya tiene su sustitutorio (máx. ${L.max}); cambie la fecha del existente` : `el curso ya tiene ${L.n} exámenes (máx. ${L.max} + 1 sustitutorio); cambie la fecha de uno existente`);
+      else extra.push({ curso: c.id, tipo: t, nombre: String(o.actividad), fecha, id: 'csv' + i });
+    }
     return { fila, e, pesoDef: !o.peso, act: e.length ? null : { curso: c.id, nombre: String(o.actividad), tipo: t, fecha, peso, origen: 'cronograma' } };
   });
 }

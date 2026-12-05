@@ -30,10 +30,10 @@ export default function Ciclo() {
       </Card>
       <div className="grid lg:grid-cols-2 gap-4">
         <Card title="Encuestas del semestre">
-          {pub.length ? <Tabla><thead><tr><th>Curso</th><th>Encuesta</th><th>Estado</th><th>Resp.</th><th>Vm</th></tr></thead><tbody>{pub.map((e) => { const s = statsEnc(db, e); return <tr key={e.id}><td>{cursoDe(db, e.curso).corto}</td><td className="text-xs">{e.titulo}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{s.n}/{s.N}</td><td>{s.n ? r2(s.vm) : '—'}</td></tr>; })}</tbody></Tabla> : <p className="text-sm text-slate-500">Aún no hay encuestas publicadas.</p>}
+          {pub.length ? <Tabla><thead><tr><th>Curso</th><th>Encuesta</th><th>Estado</th><th>Resp.</th><th>Vm</th></tr></thead><tbody>{pub.map((e) => { const s = statsEnc(db, e); return <tr key={e.id}><td>{cursoDe(db, e.curso).corto}</td><td className="text-xs">{e.titulo}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{s.n}/{s.N}</td><td>{s.n ? r2(s.vm) : '—'}</td></tr>; })}</tbody></Tabla> : <p className="text-sm text-stone-500">Aún no hay encuestas publicadas.</p>}
         </Card>
         <Card title="Últimas ejecuciones del algoritmo">
-          {ej.length ? <Tabla><thead><tr><th>Cuándo</th><th>Docente</th><th>Curso · actividad</th><th>d₀ → recomendada</th></tr></thead><tbody>{ej.slice(0, 10).map((e) => <tr key={e.id}><td className="text-xs whitespace-nowrap">{e.hora}</td><td className="text-xs">{(db.docentes[e.docente] || { nombre: e.docente }).nombre}</td><td className="text-xs">{e.cursoNombre} · {e.actividad}</td><td className="text-xs whitespace-nowrap">{fmt(e.d0)} → <b>{e.mejor ? fmt(e.mejor) : 'sin fecha válida'}</b></td></tr>)}</tbody></Tabla> : <p className="text-sm text-slate-500">Aún no se ha ejecutado el algoritmo en este semestre.</p>}
+          {ej.length ? <Tabla><thead><tr><th>Cuándo</th><th>Docente</th><th>Curso · actividad</th><th>d₀ → recomendada</th></tr></thead><tbody>{ej.slice(0, 10).map((e) => <tr key={e.id}><td className="text-xs whitespace-nowrap">{e.hora}</td><td className="text-xs">{(db.docentes[e.docente] || { nombre: e.docente }).nombre}</td><td className="text-xs">{e.cursoNombre} · {e.actividad}</td><td className="text-xs whitespace-nowrap">{fmt(e.d0)} → <b>{e.mejor ? fmt(e.mejor) : 'sin fecha válida'}</b></td></tr>)}</tbody></Tabla> : <p className="text-sm text-stone-500">Aún no se ha ejecutado el algoritmo en este semestre.</p>}
         </Card>
       </div>
     </>

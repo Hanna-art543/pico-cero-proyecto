@@ -57,7 +57,7 @@ ACTIVIDAD|OYM|Examen 2|examen|2026-11-11|5
 ACTIVIDAD|OYM|Evaluación continua 2|evaluacion|2026-11-11|3
 ACTIVIDAD|OYM|Examen 3|examen|2026-12-16|5
 ACTIVIDAD|OYM|Evaluación continua 3|evaluacion|2026-12-16|4
-ACTIVIDAD|OYM|Examen sustitutorio|examen|2026-12-07|5
+ACTIVIDAD|OYM|Examen sustitutorio|sustitutorio|2026-12-07|5
 ACTIVIDAD|EST|Práctica 1|practica|2026-09-14|2||simulada
 ACTIVIDAD|EST|Examen 1|examen|2026-09-21|5
 ACTIVIDAD|EST|Evaluación continua 1|evaluacion|2026-09-21|3

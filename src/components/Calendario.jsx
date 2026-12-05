@@ -19,9 +19,9 @@ export default function Calendario({ db, cursos, est, prm, hoy }) {
     const v = est && as.length ? cargaInd(puntos(mp, est, iso), prm.K) : null;
     celdas.push(
       <div key={iso} onClick={() => setDia(iso)} title={f ? `Feriado: ${f.nombre}` : undefined}
-        className={`min-h-[70px] border rounded p-1 cursor-pointer text-xs ${isWeekend(iso) ? 'bg-slate-50' : 'bg-white'} ${f ? 'bg-slate-200' : ''} ${iso === hoy ? 'ring-2 ring-unsa-dorado' : ''} ${enSem(db, iso) ? '' : 'opacity-40'}`}>
+        className={`min-h-[70px] rounded-lg p-1 cursor-pointer text-xs ${isWeekend(iso) ? 'bg-stone-50' : 'bg-stone-100/60'} ${f ? 'bg-stone-200' : ''} ${iso === hoy ? 'ring-2 ring-unsa-guinda' : ''} ${enSem(db, iso) ? '' : 'opacity-40'}`}>
         <div className="flex justify-between font-semibold"><span>{d}</span>{v != null && <span className="px-1 rounded text-white" style={{ background: tono(prm, v).col }}>{Math.round(v)}%</span>}</div>
-        {f && <div className="text-[10px] text-slate-500">{f.nombre.split(' (')[0]}</div>}
+        {f && <div className="text-[10px] text-stone-500">{f.nombre.split(' (')[0]}</div>}
         {as.map((a) => <div key={a.id} className="text-white rounded px-1 mt-0.5 truncate text-[10px]" style={{ background: cursoDe(db, a.curso).color }} title={`${cursoDe(db, a.curso).corto} · ${a.nombre}\n${TIPOS[a.tipo]} · peso ${a.peso}`}><b>{a.peso}</b> {cursoDe(db, a.curso).corto}</div>)}
       </div>
     );
@@ -31,16 +31,16 @@ export default function Calendario({ db, cursos, est, prm, hoy }) {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2"><Btn sm onClick={() => nav(-1)}>◀</Btn><b className="capitalize">{MESES_ES[m - 1]} {y}</b><Btn sm onClick={() => nav(1)}>▶</Btn></div>
-        <div className="flex flex-wrap gap-2 text-xs">{cursos.map((id) => <span key={id}><Dot color={cursoDe(db, id).color} />{cursoDe(db, id).corto}</span>)}<span className="px-1 bg-slate-200 rounded">Feriado</span></div>
+        <div className="flex flex-wrap gap-2 text-xs">{cursos.map((id) => <span key={id}><Dot color={cursoDe(db, id).color} />{cursoDe(db, id).corto}</span>)}<span className="px-1 bg-stone-200 rounded">Feriado</span></div>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1">{['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((x) => <div key={x}>{x}</div>)}</div>
+      <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-stone-500 mb-1">{['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((x) => <div key={x}>{x}</div>)}</div>
       <div className="grid grid-cols-7 gap-1">{celdas}</div>
-      <p className="text-xs text-slate-500 mt-1">El número en cada etiqueta es el peso (1–5). Clic en un día para ver el detalle.{est ? ' La etiqueta de color es tu carga del día (% de K).' : ''}</p>
+      <p className="text-xs text-stone-500 mt-1">El número en cada etiqueta es el peso (1–5). Clic en un día para ver el detalle.{est ? ' La etiqueta de color es tu carga del día (% de K).' : ''}</p>
       {dia && (
-        <div className="mt-2 border rounded-lg p-3 bg-slate-50 text-sm">
+        <div className="mt-3 rounded-xl p-3 bg-stone-50 text-sm">
           <div className="flex justify-between"><b>{dia}</b><Btn sm onClick={() => setDia(null)}>✕</Btn></div>
-          {feriado(db, dia) && <p className="text-slate-600">Feriado: {feriado(db, dia).nombre} (no disponible)</p>}
-          {detalle.length ? <ul className="list-disc pl-5">{detalle.map((a) => <li key={a.id}>{cursoDe(db, a.curso).corto} · {a.nombre} <span className="text-slate-500">({TIPOS[a.tipo]}, peso {a.peso})</span></li>)}</ul> : <p className="text-slate-500">Sin actividades.</p>}
+          {feriado(db, dia) && <p className="text-stone-600">Feriado: {feriado(db, dia).nombre} (no disponible)</p>}
+          {detalle.length ? <ul className="list-disc pl-5">{detalle.map((a) => <li key={a.id}>{cursoDe(db, a.curso).corto} · {a.nombre} <span className="text-stone-500">({TIPOS[a.tipo]}, peso {a.peso})</span></li>)}</ul> : <p className="text-stone-500">Sin actividades.</p>}
         </div>
       )}
     </div>

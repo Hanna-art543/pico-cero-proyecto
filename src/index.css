@@ -2,13 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-slate-100 text-slate-900; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body { @apply bg-stone-100 text-stone-900 antialiased; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 table { @apply w-full text-sm border-collapse; }
-th { @apply text-left text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-1.5 border-b border-slate-200; }
-td { @apply px-2 py-1.5 border-b border-slate-100 align-top; }
-.chart text { font-size: 10px; fill: #475569; }
-.chart .ax { stroke: #CBD5E1; stroke-width: 1; }
+th { @apply text-left text-xs font-medium text-stone-500 px-2 py-2 border-b border-stone-100; }
+td { @apply px-2 py-2 border-b border-stone-50 align-top; }
+select, input[type='date'], input[type='number'], input[type='text'], textarea { @apply outline-none; }
+details > summary { @apply list-none; }
+details > summary::-webkit-details-marker { display: none; }
+
+.chart text { font-size: 10px; fill: #78716C; }
+.chart .ax { stroke: #E7E5E4; stroke-width: 1; }
 .chart .th { stroke-width: 1; stroke-dasharray: 4 3; }
-.gt { font-size: 12px; font-weight: 700; fill: #1F2937; }
-.gs { font-size: 10px; fill: #475569; }
-.gd { font-size: 10px; fill: #1F3864; font-weight: 700; }
+.gt { font-size: 12px; font-weight: 700; fill: #292524; }
+.gs { font-size: 10px; fill: #78716C; }
+.gd { font-size: 10px; fill: #781D32; font-weight: 700; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.modal-in { animation: pop .16s ease-out; }
+.fade-in { animation: fade .15s ease-out; }

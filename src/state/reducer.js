@@ -1,4 +1,4 @@
-import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB } from '../core/index.js';
+import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB, validarLimite } from '../core/index.js';
 import { PREG_BASE, estadoInicial } from './seed.js';
 
 const clone = (o) => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
@@ -34,6 +34,7 @@ export function reducer(state, a) {
         if (e) { const fe = fechasEncuesta(act, s.prm); e.apertura = fe.apertura; e.cierre = fe.cierre; }
         s.avisos.unshift({ sem: s.activo, curso: act.curso, nombre: act.nombre, de: previa, a: f.fecha, enviado: false });
       } else {
+        if (!validarLimite(db, { curso: f.curso, tipo: f.tipo, nombre: f.nombre }).ok) return state; // máx. 3 exámenes + 1 sustitutorio por curso
         act = { id: 'A' + (++db.seq), curso: f.curso, nombre: f.nombre || 'Actividad', tipo: f.tipo, fecha: f.fecha, peso: +f.peso, origen: 'docente', docente: s.sesion.user };
         db.acts.push(act);
         txt = `${(db.docentes[s.sesion.user] || { nombre: s.sesion.user }).nombre} registró «${act.nombre}» (${nomCurso(db, f.curso)}, peso ${f.peso}) para el ${fmt(f.fecha)}${a.etiqueta ? ' ' + a.etiqueta : ''}.`;
@@ -46,7 +47,8 @@ export function reducer(state, a) {
       }
       s.ultimo = a.ultimo || s.ultimo; addLog(s, txt); break;
     }
-    case 'ACT_UPDATE': { const x = db.acts.find((y) => y.id === a.id); if (x) { Object.assign(x, { nombre: a.nombre, tipo: a.tipo, peso: +a.peso }); addLog(s, `Se editó «${x.nombre}» (${nomCurso(db, x.curso)}): peso ${x.peso}.`); } break; }
+    case 'ACT_UPDATE': { const x = db.acts.find((y) => y.id === a.id); if (x) {
+      if (!validarLimite(db, { curso: x.curso, tipo: a.tipo, nombre: a.nombre, excluirId: x.id }).ok) return state; Object.assign(x, { nombre: a.nombre, tipo: a.tipo, peso: +a.peso }); addLog(s, `Se editó «${x.nombre}» (${nomCurso(db, x.curso)}): peso ${x.peso}.`); } break; }
     case 'ACT_DELETE': {
       const x = db.acts.find((y) => y.id === a.id); if (!x) break;
       db.acts = db.acts.filter((y) => y.id !== a.id);

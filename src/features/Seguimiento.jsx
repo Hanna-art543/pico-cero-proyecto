@@ -10,27 +10,27 @@ export default function Seguimiento() {
   const av = state.avisos.filter((a) => a.sem === state.activo && cursos.includes(a.curso));
   const recordar = (e) => {
     const pend = matriculados(db, e.curso).filter((x) => !e.participantes.some((p) => p.sid === x) && x !== user);
-    if (!pend.length) return toast('No hay pendientes');
-    if (dispatch({ type: 'RECORDAR', id: e.id })) toast(`📣 Recordatorio enviado a ${pend.length} compañeros`);
+    if (!pend.length) return toast('Todos tus compañeros ya respondieron esta encuesta.', 'i', 'Sin pendientes');
+    if (dispatch({ type: 'RECORDAR', id: e.id })) toast(`Se envió un recordatorio a ${pend.length} compañeros que aún no responden «${e.titulo}».`, 'o', 'Recordatorio enviado');
   };
-  const avisar = (a) => { const i = state.avisos.indexOf(a); if (dispatch({ type: 'AVISAR', index: i })) toast('📣 Aviso enviado a tus compañeros'); };
+  const avisar = (a) => { const i = state.avisos.indexOf(a); if (dispatch({ type: 'AVISAR', index: i })) toast(`Tus compañeros recibieron el aviso: «${a.nombre}» pasa del ${fmt(a.de)} al ${fmt(a.a)}.`, 'o', 'Aviso enviado'); };
   return (
     <>
       <Titulo sub="Como delegado/a ves la participación (quién respondió, no qué respondió) y los resultados agregados de las encuestas de tu curso.">Seguimiento del curso</Titulo>
       <Card kind="vt" title={<>Cambios de fecha para avisar <Badge kind="vt">Enlace con el docente</Badge></>}>
         {av.length ? <Tabla><thead><tr><th>Curso</th><th>Actividad</th><th>Cambio</th><th></th></tr></thead><tbody>{av.map((a, i) => (
           <tr key={i}><td>{cursoDe(db, a.curso).corto}</td><td>{a.nombre}</td><td>{fmt(a.de)} → <b>{fmt(a.a)}</b></td><td>{a.enviado ? <Badge kind="impl">Aviso enviado</Badge> : <Btn sm variant="vt" onClick={() => avisar(a)}>Avisar a compañeros</Btn>}</td></tr>))}</tbody></Tabla>
-          : <p className="text-xs text-slate-500">Cuando un docente cambie una fecha de tu curso, aparecerá aquí.</p>}
+          : <p className="text-xs text-stone-500">Cuando un docente cambie una fecha de tu curso, aparecerá aquí.</p>}
       </Card>
       {cursos.map((id) => {
         const c = cursoDe(db, id), S = matriculados(db, id), es = db.encuestas.filter((e) => e.curso === id && e.estado !== 'borrador');
         return (
-          <Card key={id} title={<span style={{ borderLeft: `5px solid ${c.color}`, paddingLeft: 8 }}>{c.nombre} <span className="text-xs font-normal text-slate-500">{S.length} matriculados · docente(s): {c.docentes.map((d) => (db.docentes[d] || { nombre: d }).nombre).join(', ')}</span></span>}>
+          <Card key={id} title={<span style={{ borderLeft: `5px solid ${c.color}`, paddingLeft: 8 }}>{c.nombre} <span className="text-xs font-normal text-stone-500">{S.length} matriculados · docente(s): {c.docentes.map((d) => (db.docentes[d] || { nombre: d }).nombre).join(', ')}</span></span>}>
             {es.length ? <Tabla><thead><tr><th>Encuesta</th><th>Estado</th><th>Participación</th><th>Vm</th><th>Pendientes</th><th></th></tr></thead><tbody>{es.map((e) => {
               const st2 = statsEnc(db, e), abierta = estadoEnc(e, hoy) === 'abierta';
-              return <tr key={e.id}><td className="text-xs">{e.titulo}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{st2.n}/{st2.N} ({pc(100 * st2.part)})</td><td>{st2.n >= 3 ? r2(st2.vm) : <span className="text-xs text-slate-400">desde 3 respuestas</span>}</td>
+              return <tr key={e.id}><td className="text-xs">{e.titulo}</td><td><BadgeEnc e={e} hoy={hoy} /></td><td>{st2.n}/{st2.N} ({pc(100 * st2.part)})</td><td>{st2.n >= 3 ? r2(st2.vm) : <span className="text-xs text-stone-400">desde 3 respuestas</span>}</td>
                 <td className="text-xs">{S.filter((x) => !e.participantes.some((p) => p.sid === x)).length}</td><td>{abierta && <Btn sm onClick={() => recordar(e)}>Recordar a pendientes</Btn>}</td></tr>;
-            })}</tbody></Tabla> : <p className="text-xs text-slate-500">Aún no hay encuestas publicadas en este curso.</p>}
+            })}</tbody></Tabla> : <p className="text-xs text-stone-500">Aún no hay encuestas publicadas en este curso.</p>}
           </Card>
         );
       })}

@@ -25,14 +25,14 @@ export default function MiCronograma() {
         <Tabla>
           <thead><tr><th>Fecha</th><th>Curso</th><th>Actividad</th><th>Peso</th><th>Estado</th><th>Tu carga del día</th><th>Semáforo</th><th>Promedio de la escuela</th></tr></thead>
           <tbody>
-            {dias.length === 0 && <tr><td colSpan="8" className="text-slate-500">Sin actividades pendientes.</td></tr>}
+            {dias.length === 0 && <tr><td colSpan="8" className="text-stone-500">Sin actividades pendientes.</td></tr>}
             {dias.map((d) => {
               const ad = as.filter((a) => a.fecha === d), pts = puntos(m, s.id, d), v = cargaInd(pts, prm.K);
               return ad.map((a, i) => (
                 <tr key={a.id} className={d < hoy ? 'opacity-60' : ''}>
                   {i === 0 && <td rowSpan={ad.length} className="whitespace-nowrap font-semibold">{fmt(d)}</td>}
                   <td><Dot color={cursoDe(db, a.curso).color} />{cursoDe(db, a.curso).corto}</td><td>{a.nombre}</td><td><Peso p={a.peso} /></td><td><EstadoAct fecha={a.fecha} hoy={hoy} /></td>
-                  {i === 0 && <><td rowSpan={ad.length}><b>{pts} pts · {pc(v)}</b></td><td rowSpan={ad.length}><Semaforo t={tono(prm, v)} /></td><td rowSpan={ad.length} className="text-slate-500">{pc(cargaGrupo(m, todos, d, prm.K))}</td></>}
+                  {i === 0 && <><td rowSpan={ad.length}><b>{pts} pts · {pc(v)}</b></td><td rowSpan={ad.length}><Semaforo t={tono(prm, v)} /></td><td rowSpan={ad.length} className="text-stone-500">{pc(cargaGrupo(m, todos, d, prm.K))}</td></>}
                 </tr>
               ));
             })}

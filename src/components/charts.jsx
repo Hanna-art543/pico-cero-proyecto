@@ -9,7 +9,7 @@ export function Barras({ data, prm, h = 210 }) {
   return (
     <div className="overflow-x-auto">
       <svg className="chart" viewBox={`0 0 ${W} ${h}`} width="100%" style={{ maxWidth: Math.max(W, 600) }}>
-        <defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#9AA5B4" /></pattern></defs>
+        <defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#A8A29E" /></pattern></defs>
         {[0, 50, 100].map((v) => <g key={v}><line className="ax" x1={pl} x2={W - 6} y1={y(v)} y2={y(v)} /><text x={pl - 4} y={y(v) + 3} textAnchor="end">{v}%</text></g>)}
         {[[prm.verde, '#E0A800'], [prm.rojo, '#C62828']].map(([v, c]) => (
           <g key={v}><line className="th" stroke={c} x1={pl} x2={W - 6} y1={y(v)} y2={y(v)} /><text x={W - 8} y={y(v) - 3} textAnchor="end" style={{ fill: c }}>{v}%</text></g>
@@ -21,8 +21,8 @@ export function Barras({ data, prm, h = 210 }) {
           else if (pair) {
             const t = tono(prm, x.v2);
             barra = <>
-              <rect x={x0} y={y(x.v)} width={bw / 2 - 1} height={y(0) - y(x.v)} fill="#B0BAC9"><title>{`${fmt(x.d)} · antes: ${pc(x.v)}`}</title></rect>
-              <rect x={x0 + bw / 2} y={y(x.v2)} width={bw / 2 - 1} height={y(0) - y(x.v2)} fill={t.col} stroke={x.hl ? '#1D2433' : 'none'} strokeWidth="2"><title>{`${fmt(x.d)} · después: ${pc(x.v2)} (${t.t})`}</title></rect>
+              <rect x={x0} y={y(x.v)} width={bw / 2 - 1} height={y(0) - y(x.v)} fill="#D6D3D1"><title>{`${fmt(x.d)} · antes: ${pc(x.v)}`}</title></rect>
+              <rect x={x0 + bw / 2} y={y(x.v2)} width={bw / 2 - 1} height={y(0) - y(x.v2)} fill={t.col} stroke={x.hl ? '#44403C' : 'none'} strokeWidth="2"><title>{`${fmt(x.d)} · después: ${pc(x.v2)} (${t.t})`}</title></rect>
               <text x={x0 + bw * 0.75} y={y(x.v2) - 3} textAnchor="middle">{Math.round(x.v2)}</text>
             </>;
           } else {
@@ -35,7 +35,7 @@ export function Barras({ data, prm, h = 210 }) {
           return <g key={x.d}>{barra}<text x={x0 + bw / 2} y={h - pb + 13} textAnchor="middle">{DIAS[dow(x.d)]}</text><text x={x0 + bw / 2} y={h - pb + 25} textAnchor="middle">{x.d.slice(8)}/{x.d.slice(5, 7)}</text></g>;
         })}
       </svg>
-      {pair && <p className="text-xs text-slate-500">Gris = carga antes · color = carga después de agregar la actividad.</p>}
+      {pair && <p className="text-xs text-stone-500">Gris = carga antes · color = carga después de agregar la actividad.</p>}
     </div>
   );
 }
@@ -49,8 +49,8 @@ export function GrafoSVG({ R, k, sel, onSel, prm }) {
   const dl = (n) => (dist[n] === Infinity || dist[n] == null ? '∞' : r1(dist[n]));
   const nodo = (x, lab, id) => (
     <g key={id}>
-      <circle cx={x} cy={yO} r="18" fill={id === cur ? '#FFF3C4' : done.has(id) ? '#1F3864' : '#fff'} stroke="#1F3864" strokeWidth="2" />
-      <text x={x} y={yO + 4} textAnchor="middle" style={{ fontWeight: 800, fontSize: 13, fill: done.has(id) && id !== cur ? '#fff' : '#1F3864' }}>{lab}</text>
+      <circle cx={x} cy={yO} r="18" fill={id === cur ? '#F5E6EA' : done.has(id) ? '#781D32' : '#fff'} stroke="#781D32" strokeWidth="2" />
+      <text x={x} y={yO + 4} textAnchor="middle" style={{ fontWeight: 800, fontSize: 13, fill: done.has(id) && id !== cur ? '#fff' : '#781D32' }}>{lab}</text>
       <text x={x} y={yO + 34} textAnchor="middle" className="gd">d={dl(id)}</text>
     </g>
   );
@@ -61,21 +61,21 @@ export function GrafoSVG({ R, k, sel, onSel, prm }) {
           const c = R.por[d], y = yd(i);
           if (!c) return (
             <g key={d} opacity=".6"><title>{`${fmtL(d)}: ${R.excl[d]}\nEl nodo no se crea.`}</title>
-              <rect x={xD - 66} y={y - 20} width="132" height="40" rx="8" fill="#ECEFF1" stroke="#90A4AE" strokeDasharray="2 2" />
+              <rect x={xD - 66} y={y - 20} width="132" height="40" rx="8" fill="#F5F5F4" stroke="#A8A29E" strokeDasharray="2 2" />
               <text x={xD} y={y - 3} textAnchor="middle" className="gt" textDecoration="line-through">{fmt(d)}</text>
               <text x={xD} y={y + 12} textAnchor="middle" className="gs">✕ no disponible</text></g>
           );
-          const on = cam.has(d), col = on ? '#2E7D32' : '#9FB3CF', wd = on ? 3.5 : 1.5, lx = xO + (xD - 66 - xO) * 0.62, ly = yO + (y - yO) * 0.62;
-          const t = tono(prm, c.despues), fill = d === cur ? '#FFF3C4' : done.has(d) ? '#EEF3FB' : '#fff', isSel = sel === d;
+          const on = cam.has(d), col = on ? '#781D32' : '#D6D3D1', wd = on ? 3.5 : 1.5, lx = xO + (xD - 66 - xO) * 0.62, ly = yO + (y - yO) * 0.62;
+          const t = tono(prm, c.despues), fill = d === cur ? '#F5E6EA' : done.has(d) ? '#F5F5F4' : '#fff', isSel = sel === d;
           return (
             <g key={d}>
               <line x1={xO + 18} y1={yO} x2={xD - 66} y2={y} stroke={col} strokeWidth={wd} />
               <rect x={lx - 20} y={ly - 9} width="40" height="16" rx="4" fill="#fff" stroke={col} />
-              <text x={lx} y={ly + 3} textAnchor="middle" className="gs" style={{ fill: on ? '#1B5E20' : '#334', fontWeight: 700 }}>{r1(c.costo)}</text>
+              <text x={lx} y={ly + 3} textAnchor="middle" className="gs" style={{ fill: on ? '#781D32' : '#57534E', fontWeight: 700 }}>{r1(c.costo)}</text>
               <line x1={xD + 66} y1={y} x2={xF - 18} y2={yO} stroke={col} strokeWidth={wd} />
               <g onClick={() => onSel && onSel(d)} style={{ cursor: onSel ? 'pointer' : 'default' }}>
                 <title>{`${fmtL(d)}\nCosto ${r1(c.costo)} · carga ${pc(c.antes)} → ${pc(c.despues)}\nSobrecargados: ${c.nsob}`}</title>
-                <rect x={xD - 66} y={y - 20} width="132" height="40" rx="8" fill={fill} stroke={on ? '#2E7D32' : isSel ? '#2E6FD8' : c.tentativa ? '#1D2433' : '#6C86AD'} strokeWidth={on || isSel ? 3 : 1.5} strokeDasharray={c.tentativa ? '5 3' : undefined} />
+                <rect x={xD - 66} y={y - 20} width="132" height="40" rx="8" fill={fill} stroke={on || isSel ? '#781D32' : c.tentativa ? '#44403C' : '#A8A29E'} strokeWidth={on || isSel ? 3 : 1.5} strokeDasharray={c.tentativa ? '5 3' : undefined} />
                 <text x={xD} y={y - 4} textAnchor="middle" className="gt">{fmt(d)}{c.tentativa ? ' (tent.)' : ''}</text>
                 <text x={xD} y={y + 12} textAnchor="middle" className="gs">{pc(c.antes)} → <tspan style={{ fill: t.col, fontWeight: 700 }}>{pc(c.despues)}</tspan></text>
                 <text x={xD + 72} y={y - 12} className="gd">d={dl(d)}</text>
@@ -86,7 +86,7 @@ export function GrafoSVG({ R, k, sel, onSel, prm }) {
         {R.cand.length > 0 && <text x={(xD + 66 + xF) / 2} y={yO - 8} textAnchor="middle" className="gs">costo 0</text>}
         {nodo(xO, 'O', 'O')}{nodo(xF, 'F', 'F')}
       </svg>
-      <p className="text-xs text-slate-500">Verde = camino elegido · amarillo = nodo extraído en este paso · azul oscuro = nodo cerrado · borde punteado = fecha tentativa · gris tachado = día no disponible (su nodo no se crea) · d = distancia acumulada.</p>
+      <p className="text-xs text-stone-500">Guinda = camino elegido y nodos cerrados · tono rosado = nodo extraído en este paso · borde punteado = fecha tentativa · gris tachado = día no disponible (su nodo no se crea) · d = distancia acumulada.</p>
     </div>
   );
 }
@@ -96,20 +96,20 @@ export function MapaCalor({ db, S, m, prm }) {
   const nW = Math.ceil((((new Date(db.sem.fin) - new Date(db.sem.inicio)) / 864e5) + 1) / 7), dl = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
   const celdas = [];
   dl.forEach((n, j) => {
-    celdas.push(<div key={'h' + j} className="text-xs font-semibold text-slate-500 flex items-center">{n}</div>);
+    celdas.push(<div key={'h' + j} className="text-xs font-semibold text-stone-500 flex items-center">{n}</div>);
     for (let w = 0; w < nW; w++) {
       const d = addDays(db.sem.inicio, w * 7 + j), f = feriado(db, d);
       if (!enSem(db, d)) { celdas.push(<div key={d} />); continue; }
-      if (f) { celdas.push(<div key={d} title={`${fmt(d)}: ${f.nombre}`} className="text-center text-xs rounded" style={{ background: 'repeating-linear-gradient(45deg,#E3E7ED,#E3E7ED 4px,#CFD6DF 4px,#CFD6DF 8px)' }}>—</div>); continue; }
+      if (f) { celdas.push(<div key={d} title={`${fmt(d)}: ${f.nombre}`} className="text-center text-xs rounded" style={{ background: 'repeating-linear-gradient(45deg,#E7E5E4,#E7E5E4 4px,#D6D3D1 4px,#D6D3D1 8px)' }}>—</div>); continue; }
       const v = cargaGrupo(m, S, d, prm.K), t = tono(prm, v), a = v === 0 ? 0 : 0.25 + 0.75 * Math.min(v, 100) / 100;
       celdas.push(<div key={d} title={`${fmtL(d)} · semana ${w + 1}\nCarga: ${pc(v)} · ${t.t}`} className="text-center text-xs rounded py-1.5"
-        style={{ background: v === 0 ? '#F4F6F9' : t.col + Math.round(a * 255).toString(16).padStart(2, '0'), color: v >= prm.rojo ? '#fff' : undefined, fontWeight: v >= prm.rojo ? 700 : 400 }}>{v ? Math.round(v) : ''}</div>);
+        style={{ background: v === 0 ? '#F5F5F4' : t.col + Math.round(a * 255).toString(16).padStart(2, '0'), color: v >= prm.rojo ? '#fff' : undefined, fontWeight: v >= prm.rojo ? 700 : 400 }}>{v ? Math.round(v) : ''}</div>);
     }
   });
   return (
     <div className="overflow-x-auto">
       <div className="grid gap-1" style={{ gridTemplateColumns: `44px repeat(${nW}, minmax(34px, 1fr))`, minWidth: 44 + nW * 36 }}>
-        <div />{Array.from({ length: nW }, (_, i) => <div key={i} className="text-xs font-semibold text-slate-500 text-center">S{i + 1}</div>)}
+        <div />{Array.from({ length: nW }, (_, i) => <div key={i} className="text-xs font-semibold text-stone-500 text-center">S{i + 1}</div>)}
         {celdas}
       </div>
     </div>

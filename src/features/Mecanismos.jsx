@@ -4,6 +4,7 @@ import { Titulo, Card, Badge, Formula, Tabla } from '../components/ui.jsx';
 
 const B = { i: <Badge kind="impl">Implementada</Badge>, p: <Badge kind="parc">Parcial</Badge>, n: <Badge kind="pend">Pendiente</Badge>, r: <Badge kind="reem">Reemplazada</Badge> };
 const FUNCIONES = [
+  ['Límite por curso: 3 exámenes + 1 sustitutorio (después solo se cambian fechas)', 'i'],
   ['Gestión de semestres (crear, activar, eliminar) y registro de cursos', 'i'], ['Carga masiva del semestre desde archivo .txt (validación por línea)', 'i'],
   ['Cronograma general, feriados y carga CSV/JSON con la fila que falla', 'i'], ['Plantilla CSV descargable', 'i'], ['Cronogramas individuales y actualización automática', 'i'],
   ['Registro y edición de actividades con peso 1–5', 'i'], ['Grafo en capas y Dijkstra con recomendación en tiempo real (núcleo puro y probado)', 'i'], ['Escenario del caso del documento con autotest', 'i'],
@@ -24,12 +25,13 @@ export default function Mecanismos() {
         <Card kind="dj" title="1 · Recomendación con Dijkstra"><p className="text-sm">Al programar una actividad, el docente elige una fecha tentativa; el sistema calcula la carga de los estudiantes del curso y propone las fechas de menor costo. Recomienda e informa; <b>no impone</b>.</p></Card>
         <Card kind="vt" title="2 · Encuestas de carga"><p className="text-sm">Antes de cada actividad el sistema abre una encuesta (1–5). El docente ve promedio y distribución y decide si coordina un cambio. Es independiente de Dijkstra: ninguno llama al otro.</p></Card>
       </div>
+      <Card title="Límite de exámenes por curso"><p className="text-sm">Cada curso admite como máximo <b>3 exámenes</b> y <b>1 examen sustitutorio</b>. Cuando se alcanza el límite no se pueden agregar más: solo se puede <b>cambiar la fecha</b> de los existentes desde «Mis cursos» → «Cambiar fecha». Si se intenta agregar otro, el sistema lo avisa y explica qué hacer.</p></Card>
       <Card title="Dijkstra vs. encuestas"><Tabla><thead><tr><th></th><th>Dijkstra</th><th>Encuestas</th></tr></thead><tbody>
         {[['Momento', 'Al programar una actividad', 'Cuando se aproxima la actividad'], ['Quién inicia', 'Docente', 'Docente la publica; el sistema la abre y cierra'], ['Información', 'Cronogramas y pesos', 'Valoraciones de estudiantes'],
           ['Resultado', 'Recomendación', 'Promedio, distribución y comentarios'], ['Decisión final', 'Docente', 'Docente']].map(([a, b, c]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody></Tabla></Card>
       <div className="grid md:grid-cols-2 gap-4">
         <Card title="Prioridad de las restricciones"><ol className="list-decimal pl-5 text-sm space-y-1"><li><b>Fechas no disponibles</b> (duras): feriados, fuera del semestre, días sin disponibilidad del docente.</li><li><b>Fechas establecidas</b>: lo ya programado entra como carga.</li><li><b>Reglas del modelo</b>: ventana ±W y separación mínima G entre exámenes del mismo curso.</li><li><b>Optimización</b>: menor carga de los estudiantes del curso y menor distancia a la fecha tentativa.</li></ol>
-          <p className="text-xs text-slate-500 mt-2">Si no existe ninguna fecha válida en la ventana, se conserva la fecha tentativa y se avisa al docente.</p></Card>
+          <p className="text-xs text-stone-500 mt-2">Si no existe ninguna fecha válida en la ventana, se conserva la fecha tentativa y se avisa al docente.</p></Card>
         <Card title="Fórmula del costo"><Formula>{`costo(d) = Δ(d) + λ·|d−d₀| + β·p·máx(0, d₀−d) + μ·N_sob(d)
 
 Δ(d)  = promedio[(C_s(d)+p)² − C_s(d)²]   empeoramiento del día
