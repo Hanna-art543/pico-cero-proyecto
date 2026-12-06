@@ -13,7 +13,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="w-10 h-10 rounded-xl bg-unsa-guinda mb-5" />
+        <img src="/logo.png" alt="Escudo de la Universidad Nacional de San Agustín de Arequipa" className="h-24 w-auto mb-5" />
         <h1 className="text-3xl font-semibold text-stone-900 mb-1">Mapa de carga académica</h1>
         <p className="text-sm text-stone-500 mb-6">Escuela Profesional de Ingeniería de Sistemas · UNSA</p>
         <div className="bg-white rounded-3xl p-6 space-y-5">
