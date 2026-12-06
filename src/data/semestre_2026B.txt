@@ -11,7 +11,7 @@
 # ACTIVIDAD|curso|nombre|tipo|fecha|peso 1-5|alumnos (opcional)|origen (opcional)
 #   tipos: examen, evaluacion, trabajo, tarea, practica, proyecto, otra
 # ============================================================
-SEMESTRE|2026-B|Semestre 2026-B (IV semestre)|2026-08-24|2026-12-18
+SEMESTRE|2026-B|Semestre 2026-B|2026-08-24|2026-12-18
 DOCENTE|WB|William Milton Bornas Rios|1,2,3,4,5
 DOCENTE|PR|Pedro Alex Rodríguez González|1,2,3,4
 DOCENTE|OR|Oscar Alberto Ramírez Valdez|1,2,3,4,5

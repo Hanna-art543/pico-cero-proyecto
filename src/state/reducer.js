@@ -1,4 +1,4 @@
-import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB, validarLimite, semanasSem, estadoSemanal, cicloEstudiante } from '../core/index.js';
+import { fmt, fmtF, validISO, fechasEncuesta, ENCUESTA_TIPO, PRM_DEF, construirDB, validarLimite, semanasSem, estadoSemanal } from '../core/index.js';
 import { PREG_BASE, estadoInicial } from './seed.js';
 
 const clone = (o) => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
@@ -59,10 +59,10 @@ export function reducer(state, a) {
     case 'SEMANAL_RESPOND': {
       const est = db.estudiantes.find((x) => x.id === s.sesion.user), w = semanasSem(db).find((x) => x.ini === a.ini);
       if (!est || !w || estadoSemanal(w, s.hoy) !== 'abierta') return state;
-      const ciclo = cicloEstudiante(s.plan, db, est), v = +a.v;
-      if (!ciclo || !(Number.isInteger(v) && v >= 1 && v <= 5)) return state;
-      db.semanal = db.semanal || {}; db.semanal[w.ini] = db.semanal[w.ini] || {};
-      const r = (db.semanal[w.ini][ciclo] = db.semanal[w.ini][ciclo] || { resp: [], part: [] });
+      const v = +a.v;
+      if (!(Number.isInteger(v) && v >= 1 && v <= 5)) return state;
+      db.semanal = db.semanal || {};
+      const r = (db.semanal[w.ini] = db.semanal[w.ini] || { resp: [], part: [] });
       if (r.part.includes(est.id)) return state;
       r.part.push(est.id); r.resp.push(v);   // la respuesta se guarda sin el autor: solo queda registrado que participó
       break;

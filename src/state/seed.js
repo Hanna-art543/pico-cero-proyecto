@@ -20,13 +20,13 @@ function precargarEncuestas(db) {
     [{ q1: 4, q2: 'Viernes' }, { q1: 3, q2: 'Mantener la fecha' }, { q1: 4, q2: 'Viernes' }, { q1: 3, q2: 'Lunes' }]);
 }
 
-// Datos de demostración (ficticios): respuestas anónimas de la encuesta semanal del IV semestre en las semanas ya cerradas.
+// Datos de demostración (ficticios): respuestas anónimas de la encuesta semanal del semestre en las semanas ya cerradas.
 function precargarSemanal(db, hoy) {
   db.semanal = {};
   semanasSem(db).filter((w) => w.cierra < hoy).forEach((w) => {
     const ids = db.estudiantes.map((e) => e.id).slice(0, db.estudiantes.length - (w.n % 3));
     const resp = ids.map((_, i) => Math.max(1, Math.min(5, Math.round(2 + 0.3 * Math.min(w.n, 8) + (((i * 7 + w.n * 3) % 3) - 1) * 0.8))));
-    db.semanal[w.ini] = { 4: { resp, part: ids } };
+    db.semanal[w.ini] = { resp, part: ids };
   });
 }
 

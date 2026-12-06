@@ -83,15 +83,13 @@ test('sílabo .txt: válidas, límite de exámenes y fuera de semestre', () => {
   assert.equal(parseSilabo('EVALUACION|a|examen|2026-12-01').ok, false);
 });
 
-import { cicloEstudiante, ciclosActivos, semanasSem, estadoSemanal, statsSemanal } from '../index.js';
-test('encuesta semanal: ciclo del estudiante, ventana viernes–domingo y promedio', () => {
+import { semanasSem, estadoSemanal, statsSemanal, etiquetaSemestre } from '../index.js';
+test('encuesta semanal del semestre: etiqueta B, ventana viernes–domingo y promedio', () => {
   const db = construirDB(parseTxt(readFileSync(new URL('../../data/semestre_2026B.txt', import.meta.url), 'utf8')).datos);
-  const plan = parsePlan(planTxt).plan;
-  assert.deepEqual(ciclosActivos(plan, db), [4]);
-  assert.equal(cicloEstudiante(plan, db, db.estudiantes[0]), 4);
+  assert.equal(etiquetaSemestre('2026-B'), 'Semestre B');
   const w = semanasSem(db)[0];
   assert.equal(estadoSemanal(w, w.ini), 'programada'); assert.equal(estadoSemanal(w, w.abre), 'abierta');
   assert.equal(estadoSemanal(w, w.cierra), 'abierta'); assert.equal(estadoSemanal(w, '2026-09-01'), 'cerrada');
-  db.semanal = { [w.ini]: { 4: { resp: [2, 4], part: ['E01', 'E02'] } } };
-  const st = statsSemanal(plan, db, w.ini, 4); assert.equal(st.prom, 3); assert.equal(st.N, 12);
+  db.semanal = { [w.ini]: { resp: [2, 4], part: ['E01', 'E02'] } };
+  const st = statsSemanal(db, w.ini); assert.equal(st.prom, 3); assert.equal(st.N, 12);
 });

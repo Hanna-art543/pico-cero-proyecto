@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { useApp } from '../state/AppContext.jsx';
-import { ciclosActivos, semanasSem, estadoSemanal, statsSemanal, lecturaSemanal, etiquetaCiclo, fmt, fmtF } from '../core/index.js';
-import { Titulo, Card, Chips, Tabla, Kpi, Kpis, Msg, pc, r2 } from '../components/ui.jsx';
+import { semanasSem, estadoSemanal, statsSemanal, lecturaSemanal, etiquetaSemestre, fmt, fmtF } from '../core/index.js';
+import { Titulo, Card, Tabla, Kpi, Kpis, Msg, pc, r2 } from '../components/ui.jsx';
 
 const COL = { baja: '#2E7D32', moderada: '#E0A800', alta: '#C62828', nd: '#D6D3D1' };
 const TXT = { baja: 'text-emerald-700', moderada: 'text-amber-700', alta: 'text-red-700', nd: 'text-stone-400' };
@@ -28,20 +27,16 @@ function GraficoSemanal({ filas }) {
 
 export default function CargaSemestral() {
   const { state, db } = useApp();
-  const ciclos = ciclosActivos(state.plan, db), hoy = state.hoy;
-  const [sel, setSel] = useState(null);
-  const n = ciclos.includes(sel) ? sel : ciclos[0];
-  if (!ciclos.length) return <><Titulo sub="Carga percibida por semestre.">Carga académica</Titulo><Msg nivel="w">El periodo aún no tiene estudiantes matriculados en cursos con ciclo definido.</Msg></>;
-  const todas = semanasSem(db);
-  const filas = todas.map((w) => ({ w, est: estadoSemanal(w, hoy), st: statsSemanal(state.plan, db, w.ini, n) }));
+  const hoy = state.hoy, nombre = etiquetaSemestre(state.activo);
+  if (!db.estudiantes.length) return <><Titulo sub="Carga percibida por los estudiantes.">Carga académica</Titulo><Msg nivel="w">El periodo aún no tiene estudiantes matriculados.</Msg></>;
+  const filas = semanasSem(db).map((w) => ({ w, est: estadoSemanal(w, hoy), st: statsSemanal(db, w.ini) }));
   const cerradas = filas.filter((f) => f.est === 'cerrada' && f.st.n > 0);
   const ult = cerradas[cerradas.length - 1], pico = cerradas.length ? cerradas.reduce((a, b) => (b.st.prom > a.st.prom ? b : a)) : null;
   const media = cerradas.length ? cerradas.reduce((t, f) => t + f.st.prom, 0) / cerradas.length : null;
   const ultAbierta = filas.find((f) => f.est === 'abierta');
   return (
     <>
-      <Titulo sub="Percepción de los estudiantes de cada semestre: promedio de la encuesta semanal (1 = semana liviana · 5 = semana muy cargada).">Carga académica</Titulo>
-      <div className="mb-3"><Chips valor={n} onChange={setSel} opciones={ciclos.map((c) => ({ v: c, label: `${etiquetaCiclo(c).split(' · ')[1]} semestre` }))} /></div>
+      <Titulo sub={`${nombre} (${state.activo}) · percepción de los estudiantes: promedio de la encuesta semanal (1 = semana liviana · 5 = semana muy cargada).`}>Carga académica</Titulo>
       <Kpis>
         <Kpi valor={ult ? r2(ult.st.prom) : '—'} label={ult ? `Última semana cerrada (S${ult.w.n})` : 'Última semana cerrada'} />
         <Kpi valor={media != null ? r2(media) : '—'} label="Promedio del periodo" />
@@ -49,7 +44,7 @@ export default function CargaSemestral() {
         <Kpi valor={ult ? pc(100 * ult.st.part) : '—'} label="Participación última semana" />
       </Kpis>
       {ultAbierta && <Msg nivel="i">La encuesta de la semana {ultAbierta.w.n} está abierta hasta el {fmt(ultAbierta.w.cierra)}: {ultAbierta.st.n} de {ultAbierta.st.N} estudiantes respondieron.</Msg>}
-      <Card title={`Promedio semanal · ${etiquetaCiclo(n)}`}>
+      <Card title={`Promedio semanal · ${nombre}`}>
         <GraficoSemanal filas={filas} />
         <p className="text-xs text-stone-500 mt-1">Verde &lt; 2,5 · amarillo 2,5–3,4 · rojo ≥ 3,5. Solo se grafican semanas con respuestas.</p>
       </Card>
@@ -60,14 +55,7 @@ export default function CargaSemestral() {
               <td className="text-xs">{f.est === 'abierta' ? 'Abierta' : f.est === 'programada' ? `Se abre el ${fmt(f.w.abre)}` : 'Cerrada'}</td>
               <td>{f.st.n}/{f.st.N}</td><td>{f.st.n ? r2(f.st.prom) : '—'}</td><td className={`text-xs font-semibold ${TXT[l.nivel]}`}>{l.t}</td></tr>); })}</tbody></Tabla>
       </Card>
-      {ciclos.length > 1 && (
-        <Card title="Comparación entre semestres (última semana cerrada)">
-          <Tabla><thead><tr><th>Semestre</th><th>Respuestas</th><th>Promedio</th></tr></thead><tbody>{ciclos.map((c) => {
-            const w = [...todas].reverse().find((x) => estadoSemanal(x, hoy) === 'cerrada' && statsSemanal(state.plan, db, x.ini, c).n > 0), st = w && statsSemanal(state.plan, db, w.ini, c);
-            return <tr key={c}><td>{etiquetaCiclo(c)}</td><td>{st ? `${st.n}/${st.N} (S${w.n})` : '—'}</td><td>{st ? r2(st.prom) : '—'}</td></tr>; })}</tbody></Tabla>
-        </Card>
-      )}
-      <p className="text-xs text-stone-500">Para ver la carga de un curso concreto (actividades por día y cursos que chocan), cada docente usa su pantalla de Carga académica.</p>
+      <p className="text-xs text-stone-500">Para ver la carga de un curso concreto, cada docente usa su pantalla de Carga académica.</p>
     </>
   );
 }
