@@ -64,7 +64,7 @@ export default function Layout({ vista, setVista, children }) {
       <header className="bg-white px-5 h-14 flex items-center justify-between gap-3 sticky top-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <span className="w-7 h-7 rounded-lg bg-unsa-guinda shrink-0" />
-          <div className="min-w-0"><div className="font-semibold text-stone-900 leading-tight truncate">Mapa de carga académica</div><div className="text-[11px] text-stone-400 leading-tight truncate">EPIS UNSA · {SEMACT(state)?.nombre}</div></div>
+          <div className="min-w-0"><div className="font-semibold text-stone-900 leading-tight truncate">Mapa de carga académica</div><div className="text-[11px] text-stone-400 leading-tight truncate">EPIS UNSA</div></div>
         </div>
         <div className="flex items-center gap-4 text-sm">
           <label data-tour="hoy" className="hidden md:flex items-center gap-2 text-xs text-stone-500">Hoy simulado
